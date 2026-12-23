@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040405" />
+  <meta name="description" content="VOUHS — Your Personal AI. Your Voice. Your Control." />
+  <title>VOUHS</title>
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='0.6' stop-color='%23d8d8de'/%3E%3Cstop offset='1' stop-color='%23787882'/%3E%3C/linearGradient%3E%3ClinearGradient id='g2' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2318181b'/%3E%3Cstop offset='0.45' stop-color='%23a1a1aa'/%3E%3Cstop offset='1' stop-color='%23ffffff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='24' y='24' width='464' height='464' rx='120' fill='%23050506' stroke='%2352525b' stroke-width='6'/%3E%3Cpath d='M256 114 C272 150 326 170 368 228 C404 278 418 336 458 378 C414 358 378 326 352 284 C328 244 300 198 256 176 Z' fill='url(%23g2)'/%3E%3Cpath d='M256 114 C240 150 184 172 146 216 C118 248 112 280 116 306 C126 268 148 232 184 204 C210 184 234 176 256 174 C290 176 322 198 346 238 C368 276 382 326 458 378 C422 332 406 268 374 218 C338 164 274 148 256 114 Z' fill='url(%23g1)'/%3E%3Cpath d='M60 378 C118 322 162 246 248 242 C298 240 330 264 354 294 C318 272 286 264 246 270 C190 278 144 334 60 378 Z' fill='%23ffffff'/%3E%3Cpath d='M172 356 C220 322 276 310 328 330 C368 346 402 364 458 378 C400 372 360 366 316 346 C268 326 226 334 172 356 Z' fill='url(%23g1)'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base:#040405; --bg-elevated:#0a0a0c; --bg-panel:rgba(13,13,17,0.82);
+      --bg-hover:rgba(255,255,255,0.065); --bg-input:rgba(7,7,9,0.92);
+      --border:rgba(255,255,255,0.105); --border-strong:rgba(255,255,255,0.24); --border-subtle:rgba(255,255,255,0.055);
+      --text-primary:#f7f7f9; --text-secondary:#a1a1aa; --text-muted:#71717a;
+      --gradient-chrome:linear-gradient(135deg,#ffffff 0%,#e4e4e7 45%,#8e8e98 100%);
+      --gradient-btn:linear-gradient(135deg,#ffffff 0%,#e4e4e7 55%,#cfcfd6 100%);
+      --gradient-soft:linear-gradient(145deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.02) 100%);
+      --btn-ink:#09090b; --success:#4ade80; --warning:#fbbf24; --danger:#f87171;
+      --radius-sm:11px; --radius-md:15px; --radius-lg:22px; --radius-xl:28px; --radius-full:9999px;
+      --shadow-glass:0 22px 54px rgba(0,0,0,0.68), 0 1px 0 rgba(255,255,255,0.07) inset;
+      --shadow-card-hover:0 26px 64px rgba(0,0,0,0.78), 0 1px 0 rgba(255,255,255,0.12) inset;
+      --shadow-btn:0 8px 24px rgba(255,255,255,0.12), 0 1px 0 rgba(255,255,255,0.9) inset;
+      --sidebar-w:270px; --topbar-h:62px; --bottomnav-h:64px;
+      --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      --font-display:'Space Grotesk','Inter',sans-serif;
+      --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+      --ease:cubic-bezier(0.22,1,0.36,1);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0;height:100%;width:100%;overflow:hidden;background:var(--bg-base);color:var(--text-primary);font-family:var(--font-sans);font-size:14px;line-height:1.58;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+    body::before,body::after{content:'';position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(130px)}
+    body::before{width:56vw;height:56vw;top:-28vw;left:18vw;background:radial-gradient(circle,rgba(255,255,255,0.085),transparent 66%)}
+    body::after{width:42vw;height:42vw;bottom:-22vw;right:-8vw;background:radial-gradient(circle,rgba(212,212,216,0.055),transparent 70%)}
+    button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+    a{color:#e4e4e7;text-decoration:none} a:hover{color:#fff;text-decoration:underline}
+    ::-webkit-scrollbar{width:6px;height:6px} ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.14);border-radius:99px}
+    .app-shell{position:relative;z-index:1;display:flex;width:100%;height:100dvh;overflow:hidden}
+    .sidebar{width:var(--sidebar-w);flex-shrink:0;height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(10,10,13,0.96) 0%,rgba(5,5,7,0.98) 100%);backdrop-filter:blur(28px) saturate(140%);border-right:1px solid var(--border);box-shadow:8px 0 36px rgba(0,0,0,0.45);transition:transform 0.32s var(--ease);z-index:40}
+    .sidebar-header{padding:16px 16px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border-subtle)}
+    .brand{display:flex;align-items:center;gap:11px;cursor:pointer;user-select:none}
+    .brand-mark{width:37px;height:37px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:11px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.14)}
+    .brand-mark svg,.brand-mark img{width:100%;height:100%;display:block;object-fit:cover}
+    .brand-wordmark{font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:0.06em;display:flex;align-items:center;gap:6px;line-height:1;color:#fff}
+    .ai-pill{font-size:9.5px;letter-spacing:0.12em;font-weight:700;padding:3px 6px;border-radius:6px;background:var(--gradient-btn);color:var(--btn-ink)}
+    .brand-tagline{font-size:10px;color:var(--text-muted);margin-top:3px}
+    .new-chat-wrap{padding:12px 14px 8px}
+    .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,0.92);background:var(--gradient-btn);color:var(--btn-ink);font-weight:600;padding:9px 16px;border-radius:var(--radius-md);cursor:pointer;min-height:40px;box-shadow:var(--shadow-btn);transition:transform 0.2s var(--ease),box-shadow 0.2s}
+    .btn-primary:hover{transform:translateY(-1.5px)} .btn-primary:disabled{opacity:0.35;cursor:not-allowed;transform:none;box-shadow:none}
+    .btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));color:var(--text-primary);font-weight:500;padding:9px 14px;border-radius:var(--radius-md);cursor:pointer;min-height:38px;transition:background 0.2s,border-color 0.2s}
+    .btn-secondary:hover{background:rgba(255,255,255,0.08);border-color:var(--border-strong)} .btn-secondary:disabled{opacity:0.4;cursor:not-allowed}
+    .btn-danger{border-color:rgba(248,113,113,0.35);color:var(--danger)} .btn-danger:hover{background:rgba(248,113,113,0.12);border-color:rgba(248,113,113,0.55)}
+    .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;background:transparent;color:var(--text-secondary);padding:6px 10px;border-radius:var(--radius-sm);cursor:pointer}
+    .btn-ghost:hover{background:var(--bg-hover);color:#fff}
+    .btn-icon{width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);border:1px solid transparent;background:transparent;color:var(--text-secondary);cursor:pointer;flex-shrink:0}
+    .btn-icon:hover{background:var(--bg-hover);color:#fff;border-color:var(--border)}
+    .sidebar-scroll{flex:1;overflow-y:auto;padding:6px 10px 14px}
+    .nav-section-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-muted);padding:12px 10px 6px}
+    .nav-item{width:100%;display:flex;align-items:center;gap:11px;padding:9px 12px;margin-bottom:3px;border-radius:var(--radius-sm);border:1px solid transparent;background:transparent;color:var(--text-secondary);font-weight:500;font-size:13.5px;text-align:left;cursor:pointer;min-height:40px;transition:0.18s var(--ease)}
+    .nav-item:hover{background:var(--bg-hover);color:#fff;transform:translateX(2px)}
+    .nav-item.active{background:linear-gradient(90deg,rgba(255,255,255,0.13) 0%,rgba(255,255,255,0.035) 100%);border-color:var(--border-strong);color:#fff;box-shadow:inset 3px 0 0 #fff}
+    .nav-item svg{width:17px;height:17px;flex-shrink:0}
+    .sidebar-history-item{display:flex;align-items:center;gap:6px;padding:7.5px 10px;margin-bottom:2px;border-radius:9px;cursor:pointer;color:var(--text-muted);font-size:12.5px;border:1px solid transparent}
+    .sidebar-history-item:hover{background:var(--bg-hover);color:#f4f4f5} .sidebar-history-item.active{background:rgba(255,255,255,0.08);border-color:var(--border);color:#fff}
+    .sidebar-history-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+    .sidebar-footer{padding:12px 14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;background:rgba(4,4,6,0.88);cursor:pointer}
+    .avatar{width:36px;height:36px;border-radius:11px;background:var(--gradient-soft);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;color:#fff;flex-shrink:0}
+    .sidebar-user-meta{flex:1;min-width:0} .sidebar-user-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff} .sidebar-user-plan{font-size:11px;color:var(--text-muted)}
+    .main-area{flex:1;min-width:0;display:flex;flex-direction:column;height:100%;position:relative}
+    .topbar{height:var(--topbar-h);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;background:rgba(6,6,8,0.78);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:20}
+    .topbar-left{display:flex;align-items:center;gap:10px;min-width:0} .topbar-title{font-family:var(--font-display);font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .topbar-right{display:flex;align-items:center;gap:8px;flex-shrink:0} .mobile-menu-btn{display:none}
+    .select-pill{appearance:none;background-color:rgba(15,15,19,0.92);border:1px solid var(--border);color:#fff;padding:7px 32px 7px 13px;border-radius:var(--radius-full);font-size:12.5px;font-weight:500;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23d4d4d8' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;max-width:190px}
+    .status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+    .status-dot.online{background:var(--success);box-shadow:0 0 10px rgba(74,222,128,0.8)} .status-dot.unconfigured{background:var(--warning);box-shadow:0 0 8px rgba(251,191,36,0.6)}
+    .status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--radius-full);font-size:11px;font-weight:600;border:1px solid var(--border);background:rgba(255,255,255,0.035);color:var(--text-secondary);white-space:nowrap}
+    .status-badge.warn{border-color:rgba(251,191,36,0.34);background:rgba(251,191,36,0.08);color:#fde68a}
+    .status-badge.ok{border-color:rgba(74,222,128,0.34);background:rgba(74,222,128,0.08);color:#bbf7d0}
+    .status-badge.chrome{border-color:rgba(255,255,255,0.24);background:rgba(255,255,255,0.08);color:#f4f4f5}
+    .status-badge.err{border-color:rgba(248,113,113,0.4);background:rgba(248,113,113,0.1);color:#fecaca}
+    .view-container{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;position:relative}
+    .view-container.no-scroll{overflow:hidden;display:flex;flex-direction:column}
+    .page-inner{max-width:1180px;margin:0 auto;padding:26px 22px 48px;animation:fadeIn 0.25s var(--ease)}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .glass-card{background:linear-gradient(165deg,rgba(18,18,23,0.88) 0%,rgba(10,10,13,0.92) 100%);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-glass)}
+    .glass-card.interactive{cursor:pointer;transition:transform 0.24s var(--ease),border-color 0.24s,box-shadow 0.24s}
+    .glass-card.interactive:hover{transform:translateY(-3px);border-color:var(--border-strong);box-shadow:var(--shadow-card-hover)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .page-header{margin-bottom:22px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .page-header h1{font-family:var(--font-display);font-size:27px;font-weight:700;margin:0 0 6px;letter-spacing:-0.025em}
+    .page-header p{margin:0;color:var(--text-secondary);max-width:680px}
+    .chrome-text{background:var(--gradient-chrome);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .notice-banner{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border-radius:var(--radius-md);border:1px solid rgba(251,191,36,0.3);background:rgba(251,191,36,0.06);color:#fef3c7;font-size:13px;margin-bottom:18px}
+    .notice-banner.info{border-color:var(--border-strong);background:rgba(255,255,255,0.045);color:#e4e4e7}
+    .notice-banner.success{border-color:rgba(74,222,128,0.32);background:rgba(74,222,128,0.07);color:#dcfce7}
+    .notice-banner.error{border-color:rgba(248,113,113,0.35);background:rgba(248,113,113,0.08);color:#fee2e2}
+    .notice-banner svg{width:18px;height:18px;flex-shrink:0;margin-top:1px} .notice-banner-body{flex:1;min-width:0} .notice-banner strong{display:block;margin-bottom:2px}
+    .field{margin-bottom:14px} .field label{display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
+    .input,.textarea,.select{width:100%;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10.5px 13px;color:var(--text-primary);outline:none}
+    .input:focus,.textarea:focus,.select:focus{border-color:var(--border-strong);box-shadow:0 0 0 3px rgba(255,255,255,0.08)} .textarea{resize:vertical;min-height:90px}
+    .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+    .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--radius-full);border:1px solid var(--border);background:rgba(255,255,255,0.03);color:var(--text-secondary);font-size:12.5px;font-weight:500;cursor:pointer;min-height:34px}
+    .chip:hover{background:var(--bg-hover);color:#fff;border-color:var(--border-strong)}
+    .chip.active{background:var(--gradient-btn);color:var(--btn-ink);border-color:#fff;font-weight:600}
+    .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--radius-md);background:#09090c;border:1px solid var(--border);margin-bottom:18px}
+    .tab-btn{padding:8px 14px;border:none;background:transparent;color:var(--text-secondary);font-size:12.5px;font-weight:600;border-radius:10px;cursor:pointer}
+    .tab-btn:hover{color:#fff} .tab-btn.active{background:var(--gradient-btn);color:var(--btn-ink)}
+    .hero-card{position:relative;overflow:hidden;padding:34px 30px;border-radius:var(--radius-xl);background:linear-gradient(140deg,rgba(22,22,28,0.94) 0%,rgba(6,6,8,0.98) 100%);border:1px solid var(--border-strong);margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:0 28px 70px rgba(0,0,0,0.72)}
+    .hero-content{flex:1;min-width:250px;position:relative;z-index:1}
+    .hero-emblem{width:132px;height:132px;flex-shrink:0;border-radius:30px;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,0.85),0 0 0 1px rgba(255,255,255,0.18)}
+    .hero-emblem svg,.hero-emblem img{width:100%;height:100%;display:block;object-fit:cover}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:var(--radius-full);background:rgba(255,255,255,0.07);border:1px solid var(--border-strong);font-size:11px;font-weight:600;color:#f4f4f5;margin-bottom:14px}
+    .hero-title{font-family:var(--font-display);font-size:clamp(28px,4vw,44px);font-weight:700;line-height:1.06;letter-spacing:-0.03em;margin:0 0 12px}
+    .hero-sub{font-size:14.5px;color:var(--text-secondary);max-width:580px;margin:0 0 22px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .icon-box{width:43px;height:43px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--gradient-soft);border:1px solid var(--border);color:#fff;margin-bottom:12px}
+    .icon-box svg{width:19px;height:19px} .stat-value{font-family:var(--font-display);font-size:25px;font-weight:700;margin-top:3px;color:#fff}
+    .chat-layout{flex:1;min-height:0;display:flex;flex-direction:column;height:100%}
+    .chat-subbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px;border-bottom:1px solid var(--border-subtle);background:rgba(8,8,10,0.7);flex-wrap:wrap}
+    .chat-messages{flex:1;overflow-y:auto;padding:22px 18px;display:flex;flex-direction:column;gap:18px}
+    .chat-messages-inner{width:100%;max-width:830px;margin:0 auto;display:flex;flex-direction:column;gap:20px;flex:1}
+    .chat-welcome{margin:auto 0;text-align:center;padding:34px 12px;display:flex;flex-direction:column;align-items:center}
+    .chat-welcome-logo{width:84px;height:84px;margin-bottom:16px;border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,0.75),0 0 0 1px rgba(255,255,255,0.16)}
+    .chat-welcome-logo svg,.chat-welcome-logo img{width:100%;height:100%;display:block;object-fit:cover}
+    .msg-row{display:flex;gap:12px;align-items:flex-start} .msg-row.user{flex-direction:row-reverse}
+    .msg-avatar{width:34px;height:34px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;overflow:hidden}
+    .msg-avatar.ai{background:#050506;border:1px solid var(--border-strong)} .msg-avatar.ai svg,.msg-avatar.ai img{width:100%;height:100%;display:block;object-fit:cover}
+    .msg-avatar.user{background:linear-gradient(145deg,rgba(255,255,255,0.18),rgba(255,255,255,0.08));border:1px solid var(--border-strong);color:#fff}
+    .msg-content-wrap{max-width:min(86%,720px);min-width:0}
+    .msg-bubble{padding:13.5px 17px;border-radius:18px;border:1px solid var(--border);background:linear-gradient(175deg,rgba(16,16,20,0.95),rgba(11,11,14,0.96));overflow-wrap:break-word}
+    .msg-row.user .msg-bubble{background:linear-gradient(135deg,rgba(255,255,255,0.15) 0%,rgba(255,255,255,0.07) 100%);border-color:var(--border-strong);border-top-right-radius:5px}
+    .msg-row.assistant .msg-bubble{border-top-left-radius:5px} .msg-row.system-warn .msg-bubble{background:rgba(251,191,36,0.06);border-color:rgba(251,191,36,0.32);color:#fef3c7}
+    .msg-meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted);margin-bottom:5px} .msg-row.user .msg-meta{justify-content:flex-end}
+    .msg-actions{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap} .msg-row.user .msg-actions{justify-content:flex-end}
+    .msg-action-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text-muted);font-size:11.5px;cursor:pointer}
+    .msg-action-btn:hover{background:var(--bg-hover);color:#fff;border-color:var(--border)}
+    .msg-attachments,.composer-attachments{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px} .composer-attachments:empty{display:none}
+    .attachment-preview-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:11px;background:#09090c;border:1px solid var(--border);font-size:12px;max-width:240px}
+    .attachment-preview-pill img{width:28px;height:28px;object-fit:cover;border-radius:6px} .attachment-preview-pill span.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .md-body p{margin:0 0 10px} .md-body p:last-child{margin-bottom:0} .md-body ul,.md-body ol{margin:6px 0 10px 18px;padding:0}
+    .md-body code.inline{font-family:var(--font-mono);font-size:12.5px;background:rgba(255,255,255,0.09);border:1px solid var(--border);padding:1.5px 6px;border-radius:6px}
+    .code-block{margin:10px 0;border-radius:13px;overflow:hidden;border:1px solid var(--border);background:#050507}
+    .code-block-header{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:rgba(255,255,255,0.045);border-bottom:1px solid var(--border);font-size:11.5px;font-family:var(--font-mono)}
+    .code-block pre{margin:0;padding:12px 14px;overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.6}
+    .tok-kw{color:#fff;font-weight:600} .tok-str{color:#a1a1aa} .tok-num{color:#d4d4d8} .tok-com{color:#52525b;font-style:italic}
+    .typing-dots{display:inline-flex;gap:5px;align-items:center;padding:4px 2px}
+    .typing-dots span{width:6px;height:6px;border-radius:50%;background:#e4e4e7;animation:bdot 1.2s infinite ease-in-out}
+    .typing-dots span:nth-child(2){animation-delay:0.15s} .typing-dots span:nth-child(3){animation-delay:0.3s}
+    @keyframes bdot{0%,80%,100%{transform:scale(0.6);opacity:0.35}40%{transform:scale(1);opacity:1}}
+    .chat-composer-wrap{padding:10px 16px 14px;background:linear-gradient(180deg,rgba(4,4,5,0) 0%,rgba(4,4,5,0.96) 32%);flex-shrink:0}
+    .chat-composer{position:relative;max-width:830px;margin:0 auto;background:linear-gradient(180deg,rgba(15,15,19,0.96),rgba(10,10,13,0.98));border:1px solid var(--border-strong);border-radius:24px;padding:10px 12px 10px 15px}
+    .composer-textarea{width:100%;border:none;background:transparent;outline:none;resize:none;min-height:44px;max-height:150px;padding:4px 2px;font-size:14.5px;line-height:1.52}
+    .composer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+    .composer-tools-left,.composer-tools-right{display:flex;align-items:center;gap:4px;position:relative}
+    .send-btn{width:40px;height:40px;border-radius:13px;border:none;background:var(--gradient-btn);color:var(--btn-ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+    .send-btn:disabled{opacity:0.35;cursor:not-allowed}
+    .attach-menu{position:absolute;bottom:48px;left:0;width:214px;background:rgba(15,15,19,0.97);border:1px solid var(--border-strong);border-radius:var(--radius-md);padding:6px;z-index:50;display:none}
+    .attach-menu.open{display:block} .attach-menu-item{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border:none;background:transparent;color:#fff;border-radius:9px;cursor:pointer;font-size:13px;text-align:left}
+    .attach-menu-item:hover{background:var(--bg-hover)}
+    .composer-footer-note{max-width:830px;margin:7px auto 0;font-size:11px;color:var(--text-muted);text-align:center}
+    .btn-icon.recording{background:rgba(248,113,113,0.16);color:var(--danger);border-color:rgba(248,113,113,0.45)}
+    .compare-stage{position:relative;width:100%;min-height:280px;max-height:460px;border-radius:var(--radius-md);overflow:hidden;background:repeating-conic-gradient(#101013 0% 25%,#070709 0% 50%) 50%/20px 20px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+    .compare-wrapper{position:relative;width:100%;height:340px;overflow:hidden}
+    .compare-wrapper img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+    .compare-after-layer{position:absolute;inset:0;overflow:hidden}
+    .compare-divider{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}
+    .compare-handle{position:absolute;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;color:#09090b;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .compare-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+    .compare-label{position:absolute;top:12px;padding:4px 10px;border-radius:var(--radius-full);background:rgba(5,5,6,0.86);border:1px solid var(--border);font-size:11px;font-weight:600;pointer-events:none}
+    .compare-label.left{left:12px} .compare-label.right{right:12px;color:#fff}
+    .dropzone{border:1.5px dashed rgba(255,255,255,0.22);border-radius:var(--radius-lg);padding:28px 18px;text-align:center;background:rgba(255,255,255,0.02);cursor:pointer}
+    .dropzone:hover{border-color:rgba(255,255,255,0.52);background:rgba(255,255,255,0.05)}
+    .editor-shell{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:#050507}
+    .editor-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:#0c0c10;border-bottom:1px solid var(--border);flex-wrap:wrap}
+    .editor-dots{display:flex;gap:6px} .editor-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.22)}
+    .editor-body{display:flex;min-height:280px;max-height:440px;overflow:auto}
+    .editor-lines{padding:12px 10px;color:var(--text-muted);font-family:var(--font-mono);font-size:12.5px;line-height:1.65;text-align:right;user-select:none;border-right:1px solid var(--border-subtle);min-width:42px;margin:0}
+    .editor-textarea{flex:1;border:none;background:transparent;color:#f4f4f5;font-family:var(--font-mono);font-size:12.5px;line-height:1.65;padding:12px 14px;outline:none;resize:none;min-height:280px;white-space:pre;overflow-x:auto}
+    .switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--border-subtle)}
+    .switch-row:last-child{border-bottom:none}
+    .switch{position:relative;width:44px;height:24px;flex-shrink:0} .switch input{opacity:0;width:0;height:0}
+    .slider{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,0.12);border:1px solid var(--border);cursor:pointer;transition:0.22s}
+    .slider::before{content:'';position:absolute;width:18px;height:18px;left:2px;top:2px;border-radius:50%;background:#a1a1aa;transition:0.22s}
+    .switch input:checked+.slider{background:#fff;border-color:#fff} .switch input:checked+.slider::before{transform:translateX(20px);background:#09090b}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.82);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
+    .modal-backdrop.open{display:flex}
+    .modal-card{width:100%;max-width:520px;max-height:90dvh;overflow-y:auto;background:linear-gradient(170deg,#121216,#0b0b0e);border:1px solid var(--border-strong);border-radius:24px;padding:24px}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px} .modal-header h3{font-family:var(--font-display);margin:0;font-size:18px}
+    .toast-stack{position:fixed;right:18px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 36px)}
+    .toast{padding:11px 16px;border-radius:13px;background:rgba(16,16,20,0.96);border:1px solid var(--border-strong);color:#fff;font-size:13px;display:flex;align-items:center;gap:9px}
+    .toast.ok{border-color:rgba(74,222,128,0.48)} .toast.warn{border-color:rgba(251,191,36,0.48)} .toast.err{border-color:rgba(248,113,113,0.52)}
+    .bottom-nav{display:none;height:calc(var(--bottomnav-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:rgba(6,6,8,0.92);border-top:1px solid var(--border);z-index:30;flex-shrink:0}
+    .bottom-nav-inner{display:grid;grid-template-columns:repeat(5,1fr);height:var(--bottomnav-h)}
+    .bnav-btn{border:none;background:transparent;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10.5px;font-weight:500;cursor:pointer}
+    .bnav-btn svg{width:20px;height:20px} .bnav-btn.active{color:#fff}
+    .sidebar-scrim{position:fixed;inset:0;background:rgba(0,0,0,0.68);z-index:35;display:none} .sidebar-scrim.open{display:block}
+    .empty-state{text-align:center;padding:36px 20px;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+    .row-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:13px;margin-bottom:8px;background:rgba(255,255,255,0.015);flex-wrap:wrap}
+    @media(max-width:1040px){.grid-4,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:860px){
+      .sidebar{position:fixed;top:0;left:0;bottom:0;transform:translateX(-104%)} .sidebar.open{transform:translateX(0)}
+      .mobile-menu-btn{display:inline-flex} .bottom-nav{display:block}
+      .grid-2,.grid-3,.grid-4{grid-template-columns:1fr} .topbar{padding:0 12px} .hide-mobile{display:none!important}
+      .page-inner{padding:18px 14px 28px} .hero-card{padding:24px 18px;flex-direction:column-reverse;align-items:flex-start}
+      .hero-emblem{width:96px;height:96px;border-radius:24px} .msg-content-wrap{max-width:90%}
+      .toast-stack{bottom:calc(var(--bottomnav-h) + 14px);right:12px;left:12px} .select-pill{max-width:142px;font-size:11.5px;padding:6px 24px 6px 10px}
+    }
+  </style>
+</head>
+<body>
+  <div id="rootMount" class="app-shell"></div>
+  <input type="file" id="chatFileInput" hidden multiple />
+  <input type="file" id="chatImageInput" hidden accept="image/*" multiple />
+  <input type="file" id="chatVideoInput" hidden accept="video/*" />
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)UI.closeModal()">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="modalTitle">Dialog</h3><button class="btn-icon" onclick="UI.closeModal()" aria-label="Close" id="modalCloseBtn"></button></div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script>
+    'use strict';
+
+    const APP_CONFIG = Object.freeze({
+      firebase: Object.freeze({
+        apiKey: "AIzaSyCRMjE3L-xn-mLUtpThmVPbsXfPRhV8l3o",
+        authDomain: "alqdr-27.firebaseapp.com",
+        databaseURL: "https://alqdr-27-default-rtdb.firebaseio.com",
+        projectId: "alqdr-27",
+        storageBucket: "alqdr-27.firebasestorage.app",
+        messagingSenderId: "359528335627",
+        appId: "1:359528335627:web:c4552ea66c94e221137a0e",
+        measurementId: ""
+      }),
+      backendBaseUrl: 'https://alqdr-ai.gammingyasin5.workers.dev',
+      endpoints: Object.freeze({
+        chat: '/api/chat', search: '/api/search', education: '/api/education',
+        photo: '/api/photo/process', video: '/api/video/process', code: '/api/code', creative: '/api/creative'
+      }),
+      rateLimitPerMin: 20
+    });
+
+    function brandLogoSVG(p = 'lg') {
+      return `<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${p}_c" x1="80" y1="110" x2="440" y2="390" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF"/><stop offset="0.58" stop-color="#E4E4E7"/><stop offset="1" stop-color="#9A9AA4"/></linearGradient><linearGradient id="${p}_s" x1="256" y1="170" x2="450" y2="375" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1A1A1E"/><stop offset="0.4" stop-color="#9E9EA8"/><stop offset="0.82" stop-color="#FFF"/><stop offset="1" stop-color="#C8C8D0"/></linearGradient><linearGradient id="${p}_w" x1="172" y1="340" x2="458" y2="378" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A1A1AA"/><stop offset="0.4" stop-color="#FFF"/><stop offset="1" stop-color="#71717A"/></linearGradient></defs><rect x="20" y="20" width="472" height="472" rx="122" fill="#050506" stroke="rgba(255,255,255,0.28)" stroke-width="3.5"/><path d="M256 174 C298 176 346 218 378 274 C402 316 426 352 456 378 C402 342 368 298 346 254 C324 210 294 188 256 176 Z" fill="url(#${p}_s)"/><path d="M256 114 C238 150 184 172 146 216 C118 248 112 280 116 306 C126 268 148 232 186 204 C214 184 236 176 256 174 C292 176 326 200 350 242 C372 280 388 330 456 378 C422 330 406 266 374 216 C338 162 276 148 256 114 Z" fill="url(#${p}_c)"/><path d="M58 378 C118 320 162 246 248 242 C298 240 330 264 354 294 C318 272 286 264 246 270 C190 278 144 334 58 378 Z" fill="#FFF"/><path d="M172 356 C220 322 276 310 328 330 C368 346 402 364 456 378 C398 370 358 364 316 346 C268 326 226 334 172 356 Z" fill="url(#${p}_w)"/></svg>`;
+    }
+    function renderLogo(p = 'lg') { return Store?.state?.brandLogoDataUrl ? `<img src="${escapeHTML(Store.state.brandLogoDataUrl)}" alt="VOUHS" />` : brandLogoSVG(p); }
+
+    const Icons = {
+      home:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>`,
+      chat:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+      shield:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      search:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`,
+      education:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>`,
+      photo:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`,
+      video:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m22 7-5 5 5 5V7z"/></svg>`,
+      code:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+      sparkles:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8L4.3 10.7l5.8 1.9L12 18.4l1.9-5.8 5.8-1.9-5.8-1.9z"/></svg>`,
+      agents:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M8 16h8"/></svg>`,
+      history:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>`,
+      settings:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>`,
+      profile:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`,
+      plus:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+      menu:`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>`,
+      x:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+      send:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`,
+      mic:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v3M8 21h8"/></svg>`,
+      paperclip:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 1 1 5.7 5.7l-9.2 9.1a2 2 0 1 1-2.8-2.8l8.5-8.5"/></svg>`,
+      file:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+      copy:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+      refresh:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg>`,
+      edit:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg>`,
+      trash:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>`,
+      download:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>`,
+      alert:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>`,
+      speaker:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`,
+      thumbUp:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3 3 0 0 1 3 3.9z"/></svg>`,
+      thumbDown:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.8a2 2 0 0 0-1.8 1.1L12 22a3 3 0 0 1-3-3.9z"/></svg>`,
+      globe:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`,
+      upload:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>`,
+      check:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m20 6-11 11-5-5"/></svg>`,
+      arrows:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18-6-6 6-6M15 6l6 6-6 6"/></svg>`,
+      play:`<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+      bell:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+      wifi:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>`,
+      zap:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
+    };
+
+    const USER_NAV = [
+      { id:'home', label:'Home', icon:'home' },
+      { id:'chat', label:'AI Chat', icon:'chat' },
+      { id:'assistant', label:'VOUHS Control', icon:'shield' },
+      { id:'search', label:'Online Search', icon:'search' },
+      { id:'education', label:'Education', icon:'education' },
+      { id:'photo', label:'Photo Studio', icon:'photo' },
+      { id:'video', label:'Video Studio', icon:'video' },
+      { id:'code', label:'Coding Assistant', icon:'code' },
+      { id:'creative', label:'Creative Tools', icon:'sparkles' },
+      { id:'agents', label:'AI Agents', icon:'agents' },
+      { id:'history', label:'History', icon:'history' },
+      { id:'settings', label:'Settings', icon:'settings' },
+      { id:'profile', label:'Profile', icon:'profile' }
+    ];
+
+    const DEFAULT_PERMISSIONS = [
+      { key:'VOICE_WAKE', label:'Always-On Voice Wake', desc:'Background microphone wake-word detection ("VOUHS").', enabled:true, requireConfirm:false },
+      { key:'APP_CONTROL', label:'App & Media Launch', desc:'Open apps, play YouTube videos, and navigate between apps.', enabled:true, requireConfirm:false },
+      { key:'CAMERA_FLASH', label:'Camera & Flashlight', desc:'Open camera or toggle device flashlight.', enabled:true, requireConfirm:false },
+      { key:'SYSTEM_SETTINGS', label:'System Controls', desc:'Volume, brightness, screenshot & settings shortcuts.', enabled:true, requireConfirm:false },
+      { key:'NOTIFICATIONS', label:'Read Notifications', desc:'Read incoming SMS/WhatsApp notifications aloud.', enabled:false, requireConfirm:false },
+      { key:'CONTACTS_MESSAGES', label:'Send Messages & Calls', desc:'Send SMS/WhatsApp replies or initiate phone calls.', enabled:false, requireConfirm:true },
+      { key:'LOCATION_SOS', label:'Location & Emergency SOS', desc:'Share live GPS location with emergency contacts.', enabled:false, requireConfirm:true },
+      { key:'WIFI_INFO', label:'Wi-Fi & Network Info', desc:'Inspect Wi-Fi SSID/status (requires biometric auth for sensitive details).', enabled:true, requireConfirm:true }
+    ];
+
+    const LANGUAGES = [
+      {code:'auto',name:'Auto Detect',bcp:'en-US',rtl:false},{code:'en',name:'English',bcp:'en-US',rtl:false},
+      {code:'bn',name:'Bengali (বাংলা)',bcp:'bn-BD',rtl:false},{code:'ar',name:'Arabic (العربية)',bcp:'ar-SA',rtl:true},
+      {code:'zh',name:'Chinese (中文)',bcp:'zh-CN',rtl:false},{code:'hi',name:'Hindi (हिन्दी)',bcp:'hi-IN',rtl:false},
+      {code:'ur',name:'Urdu (اردو)',bcp:'ur-PK',rtl:true},{code:'fr',name:'French (Français)',bcp:'fr-FR',rtl:false},
+      {code:'es',name:'Spanish (Español)',bcp:'es-ES',rtl:false},{code:'de',name:'German (Deutsch)',bcp:'de-DE',rtl:false}
+    ];
+
+    const EDUCATION_SUBJECTS = ['History','Mathematics','Chemistry','Physics','Biology','Geography','General Knowledge','Logical Reasoning','Step-by-Step Solving'];
+    const PHOTO_TOOLS = [
+      {id:'upscale',name:'AI Image Upscaling',desc:'Super-resolution upscaling.'},{id:'enhance4k',name:'4K Enhancement',desc:'Clarity, lighting & dynamic range tuning.'},
+      {id:'face',name:'Face Enhancement',desc:'Portrait sharpening and detail recovery.'},{id:'bg-remove',name:'Background Removal',desc:'Transparent PNG subject extraction.'},
+      {id:'bg-replace',name:'Background Replace',desc:'Prompt-guided scene replacement.'},{id:'restore',name:'Photo Restoration',desc:'Scratch, crease & fade repair.'},
+      {id:'deblur',name:'Blur Reduction',desc:'Motion & defocus blur reduction.'},{id:'denoise',name:'Noise Reduction',desc:'High-ISO grain suppression.'},{id:'edit',name:'AI Photo Editing',desc:'Instruction-based retouching.'}
+    ];
+    const VIDEO_TOOLS = [
+      {id:'enhance',name:'Video Enhancement',desc:'Color grading, sharpness & contrast lift.'},{id:'upscale4k',name:'4K Upscaling',desc:'AI frame super-resolution to 2160p.'},
+      {id:'stabilize',name:'Stabilization',desc:'Handheld shake compensation.'},{id:'denoise',name:'Noise Reduction',desc:'Low-light grain removal.'},
+      {id:'bg-remove',name:'Background Removal',desc:'Segmentation without green screen.'},{id:'subtitles',name:'Auto Subtitles',desc:'Speech transcription & SRT.'},
+      {id:'smart-edit',name:'Smart Editing',desc:'Scene cuts & pacing assist.'},{id:'convert',name:'Resolution Convert',desc:'720p / 1080p / 4K transcoding.'}
+    ];
+    const CODE_LANGUAGES = [
+      {id:'html',label:'HTML',ext:'html'},{id:'css',label:'CSS',ext:'css'},{id:'javascript',label:'JavaScript',ext:'js'},
+      {id:'python',label:'Python',ext:'py'},{id:'java',label:'Java',ext:'java'},{id:'cpp',label:'C++',ext:'cpp'},
+      {id:'kotlin',label:'Kotlin',ext:'kt'},{id:'dart',label:'Dart',ext:'dart'},{id:'sql',label:'SQL',ext:'sql'}
+    ];
+    const CODE_MODES = ['Generate','Debug','Fix Error','Explain','Website Dev','Android App','iOS App','Game Dev','API Dev'];
+    const CREATIVE_TOOLS = [
+      {id:'image-gen',name:'Image Generator',cat:'Visual',desc:'Text-to-image generation.',acceptsFile:false,placeholder:'Describe the image...'},
+      {id:'logo-gen',name:'Logo Generator',cat:'Visual',desc:'Brand marks & concepts.',acceptsFile:false,placeholder:'Brand name, colors, style...'},
+      {id:'content',name:'Content Writer',cat:'Writing',desc:'Articles, landing copy & scripts.',acceptsFile:false,placeholder:'Topic, audience, tone...'},
+      {id:'blog',name:'Blog Writer',cat:'Writing',desc:'SEO outlines & full drafts.',acceptsFile:false,placeholder:'Keyword, headings, goal...'},
+      {id:'email',name:'Email Writer',cat:'Writing',desc:'Professional & outreach emails.',acceptsFile:false,placeholder:'Recipient, purpose, tone...'},
+      {id:'social',name:'Social Media Post',cat:'Marketing',desc:'Hooks, captions & hashtags.',acceptsFile:false,placeholder:'Platform, topic, CTA...'},
+      {id:'slides',name:'Presentation Assistant',cat:'Productivity',desc:'Slide outlines & notes.',acceptsFile:false,placeholder:'Topic, slide count...'},
+      {id:'pdf',name:'PDF Reader',cat:'Documents',desc:'Query uploaded PDFs.',acceptsFile:true,accept:'.pdf,.txt,.md',placeholder:'Question about document...'},
+      {id:'summarizer',name:'Document Summarizer',cat:'Documents',desc:'Summarize notes or files.',acceptsFile:true,accept:'.txt,.md,.pdf,.doc,.docx',placeholder:'Paste text or upload file...'},
+      {id:'resume',name:'Resume Builder',cat:'Career',desc:'Draft & export HTML resume.',acceptsFile:false,placeholder:'Enter details, experience, skills...'},
+      {id:'business',name:'Business Assistant',cat:'Strategy',desc:'Plans, SWOT & proposals.',acceptsFile:false,placeholder:'Business model or goal...'},
+      {id:'study',name:'Study Assistant',cat:'Learning',desc:'Flashcards, quizzes & plans.',acceptsFile:true,accept:'.txt,.md,.pdf',placeholder:'Subject & timeframe...'}
+    ];
+
+    function escapeHTML(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+    function encAttr(s){return encodeURIComponent(String(s??'')).replace(/'/g,'%27')}
+    function uid(p='id'){return `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,8)}`}
+    function formatBytes(b){if(!b&&b!==0)return'';if(b<1024)return`${b} B`;if(b<1048576)return`${(b/1024).toFixed(1)} KB`;return`${(b/1048576).toFixed(2)} MB`}
+    function timeAgo(ts){if(!ts)return'';const s=Math.floor((Date.now()-ts)/1000);if(s<60)return'just now';if(s<3600)return`${Math.floor(s/60)}m ago`;if(s<86400)return`${Math.floor(s/3600)}h ago`;return new Date(ts).toLocaleDateString()}
+    function safeUrl(r){const s=(r||'').trim();if(!s)return'';try{const u=new URL(s);if(u.protocol==='https:'||u.protocol==='http:')return u.href.replace(/\/+$/,'')}catch(_){}return''}
+    function detectRTL(t,l){return l==='ar'||l==='ur'||/[\u0600-\u06FF\u0750-\u077F]/.test(t||'')}
+    function downloadTextFile(name,content,mime='text/plain;charset=utf-8'){const bl=new Blob([content],{type:mime});const u=URL.createObjectURL(bl);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+    const MAX_FILE_BYTES = 25 * 1024 * 1024;
+
+    const Markdown = {
+      hl(c){return escapeHTML(c).replace(/(\/\/[^\n]*|#[^\n]*)/g,'<span class="tok-com">$1</span>').replace(/(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;)/g,'<span class="tok-str">$1</span>').replace(/\b(const|let|var|function|return|async|await|if|else|for|while|class|def|import|from|true|false|null|None)\b/g,'<span class="tok-kw">$1</span>').replace(/\b(\d+(\.\d+)?)\b/g,'<span class="tok-num">$1</span>');},
+      render(raw){
+        const parts=String(raw??'').split(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g);let out='';
+        for(let i=0;i<parts.length;i+=3){
+          if(parts[i])out+=this.prose(parts[i]);
+          if(i+2<parts.length){const lang=escapeHTML(parts[i+1]||'text'),enc=encAttr(parts[i+2]);out+=`<div class="code-block"><div class="code-block-header"><span>${lang}</span><button class="msg-action-btn" onclick="UI.copyText(decodeURIComponent('${enc}'))">${Icons.copy} Copy</button></div><pre><code>${this.hl(parts[i+2])}</code></pre></div>`;}
+        }
+        return `<div class="md-body">${out}</div>`;
+      },
+      prose(c){
+        let h=escapeHTML(c.trim()); if(!h)return'';
+        h=h.replace(/^### (.+)$/gm,'<h3>$1</h3>').replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/^# (.+)$/gm,'<h1>$1</h1>').replace(/`([^`]+)`/g,'<code class="inline">$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        let res='',list=false;
+        for(const ln of h.split('\n')){
+          if(/^[-*] /.test(ln)){if(!list){res+='<ul>';list=true}res+=`<li>${ln.slice(2)}</li>`}
+          else{if(list){res+='</ul>';list=false}if(/^<h[1-3]>/.test(ln))res+=ln;else if(ln.trim())res+=`<p>${ln}</p>`}
+        }
+        return list?res+'</ul>':res;
+      }
+    };
+
+    const STORAGE_KEY = 'alqdr_ai_user_v4';
+    function defaultState() {
+      return {
+        route: 'home', model: 'alqdr-core', language: 'auto', brandLogoDataUrl: '',
+        activeConversationId: null, activeAgentId: null,
+        conversations: [], customAgents: [], memories: [], knowledgeDocs: [],
+        permissions: JSON.parse(JSON.stringify(DEFAULT_PERMISSIONS)),
+        reminders: [], emergencyContacts: [], activityLog: [],
+        usage: { messagesSent: 0, searches: 0, studioJobs: 0 },
+        settings: { memoryEnabled: true, autoSpeak: false, streamingEnabled: true, offlineFallback: true }
+      };
+    }
+
+    const Store = {
+      state: defaultState(),
+      load() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw), d = defaultState();
+          const savedPerms = Array.isArray(p.permissions) ? p.permissions : [];
+          const mergedPerms = DEFAULT_PERMISSIONS.map(dp => {
+            const match = savedPerms.find(sp => sp.key === dp.key);
+            return match ? { ...dp, enabled: Boolean(match.enabled), requireConfirm: typeof match.requireConfirm === 'boolean' ? match.requireConfirm : dp.requireConfirm } : dp;
+          });
+          this.state = {
+            ...d, ...p,
+            activeConversationId: null,
+            conversations: (Array.isArray(p.conversations) ? p.conversations : []).map(c => ({ ...c, messages: (c.messages || []).filter(m => !m.loading).map(m => ({ ...m, loading: false })) })).filter(c => c.messages.length > 0),
+            permissions: mergedPerms,
+            reminders: Array.isArray(p.reminders) ? p.reminders : [],
+            emergencyContacts: Array.isArray(p.emergencyContacts) ? p.emergencyContacts : [],
+            activityLog: Array.isArray(p.activityLog) ? p.activityLog.slice(0, 100) : [],
+            usage: { ...d.usage, ...(p.usage || {}) },
+            settings: { ...d.settings, ...(p.settings || {}) }
+          };
+        } catch (_) { this.state = defaultState(); }
+      },
+      save() {
+        try {
+          const clean = JSON.parse(JSON.stringify(this.state));
+          clean.conversations = (clean.conversations || []).map(c => ({ ...c, messages: (c.messages || []).map(m => ({ ...m, attachments: (m.attachments || []).map(a => ({ name: a.name, size: a.size, type: a.type })) })) }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+        } catch (_) {}
+      },
+      getActiveConversation() { return this.state.conversations.find(c => c.id === this.state.activeConversationId) || null; },
+      getActiveAgent() { return this.state.customAgents.find(a => a.id === this.state.activeAgentId) || null; },
+      isFirebaseConfigured() { const c = APP_CONFIG.firebase; return Boolean(c.apiKey && c.projectId && c.appId); },
+      isBackendConfigured() { return Boolean(safeUrl(APP_CONFIG.backendBaseUrl)); },
+      endpointUrl(k) { const b = safeUrl(APP_CONFIG.backendBaseUrl); if (!b) return ''; const p = APP_CONFIG.endpoints[k] || ''; return `${b}${p.startsWith('/') ? p : '/' + p}`; }
+    };
+
+    const Temp = {
+      authUser: null, authProfile: null, lastAuthNotice: '',
+      chatAttachments: [], isSending: false, editingMsgId: null, recentTimestamps: [],
+      assistantTab: 'device', pendingAction: null, pendingAuthCallback: null, lastLocation: null,
+      searchQuery: '', searchMode: 'web', searchResult: null,
+      eduSubject: EDUCATION_SUBJECTS[0], eduFile: null,
+      photoTool: 'upscale', photoFile: null, photoDataUrl: '', photoComparePct: 50, photoStatus: null,
+      videoTool: 'enhance', videoFile: null, videoUrl: '', videoMeta: null, videoStatus: null,
+      codeLang: 'javascript', codeMode: 'Generate', codeBuffer: '', codePrompt: '', showHtmlPreview: false,
+      creativeTool: 'image-gen', creativeFile: null, creativeTextContent: '',
+      historyTab: 'chats', historyQuery: '', settingsTab: 'appearance', authTab: 'login'
+    };
+
+    /* NATIVE ANDROID BRIDGE & ASSISTANT ENGINE */
+    const NativeBridge = {
+      hasNative() { return typeof window.VOUHSNative === 'object' && window.VOUHSNative !== null; },
+      getDeviceStatus() {
+        const net = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const base = {
+          mode: this.hasNative() ? 'Android Native App' : 'Web Browser',
+          online: navigator.onLine,
+          netType: net?.effectiveType || 'unknown',
+          downlink: net?.downlink ? `${net.downlink} Mbps` : '—',
+          wifiConnected: null, wifiSsid: 'Browser Restricted', battery: '—'
+        };
+        if (this.hasNative()) {
+          try { return { ...base, ...JSON.parse(window.VOUHSNative.getDeviceStatus()) }; } catch (_) {}
+        }
+        return base;
+      },
+      execute(actionObj) {
+        if (this.hasNative()) {
+          try { return JSON.parse(window.VOUHSNative.executeAction(JSON.stringify(actionObj))); }
+          catch (e) { return { ok: false, message: e.message }; }
+        }
+        return { ok: false, simulated: true, message: `Browser mode: "${actionObj.type}" requires VOUHS Android App.` };
+      },
+      requestBiometric(reason, cb) {
+        if (this.hasNative() && typeof window.VOUHSNative.authenticate === 'function') {
+          const reqId = uid('bio');
+          Temp.pendingAuthCallback = { reqId, cb };
+          window.VOUHSNative.authenticate(reqId, reason || 'Authenticate VOUHS action');
+          return;
+        }
+        cb(true);
+      }
+    };
+
+    const AssistantEngine = {
+      log(action, target, status, detail = '') {
+        Store.state.activityLog.unshift({ id: uid('log'), ts: Date.now(), action, target: target || 'System', status, detail });
+        Store.state.activityLog = Store.state.activityLog.slice(0, 100);
+        Store.save();
+      },
+      hasPerm(key) {
+        if (!key) return true;
+        const p = Store.state.permissions.find(x => x.key === key);
+        return p ? p.enabled : true;
+      },
+      needsConfirm(key, explicitFlag) {
+        const p = Store.state.permissions.find(x => x.key === key);
+        return Boolean(explicitFlag || p?.requireConfirm);
+      },
+      setPermission(key, enabled, via = 'App UI') {
+        const p = Store.state.permissions.find(x => x.key === key);
+        if (!p) return false;
+        p.enabled = Boolean(enabled);
+        Store.save();
+        this.log(enabled ? 'PERMISSION_GRANTED' : 'PERMISSION_REVOKED', p.label, 'executed', `Via ${via}`);
+        UI.toast(`${p.label}: ${enabled ? 'Enabled' : 'Disabled'}`, enabled ? 'ok' : 'warn');
+        UI.renderAll();
+        return true;
+      },
+      tryLocalCommand(text) {
+        const t = String(text || '').trim();
+        const low = t.toLowerCase();
+
+        // Voice Permission parsing (Bangla + English)
+        const permMap = [
+          { key:'CAMERA_FLASH', words:['camera','flashlight','torch','ক্যামেরা','ফ্ল্যাশলাইট','টর্চ'] },
+          { key:'LOCATION_SOS', words:['location','gps','লোকেশন'] },
+          { key:'NOTIFICATIONS', words:['notification','notifications','নোটিফিকেশন'] },
+          { key:'CONTACTS_MESSAGES', words:['message','messages','whatsapp','sms','মেসেজ'] },
+          { key:'APP_CONTROL', words:['youtube','app','apps','অ্যাপ','ইউটিউব'] },
+          { key:'WIFI_INFO', words:['wifi','wi-fi','ওয়াইফাই'] }
+        ];
+        const isGrant = /(allow|enable|grant|ব্যবহার করতে পারো|অনুমতি দিলাম|চালু করো)/.test(low);
+        const isRevoke = /(revoke|disable|deny|বন্ধ করো|অনুমতি বাতিল)/.test(low);
+        if (isGrant || isRevoke) {
+          const hit = permMap.find(pm => pm.words.some(w => low.includes(w)));
+          if (hit) {
+            const enable = isGrant && !isRevoke;
+            this.setPermission(hit.key, enable, 'Voice/Text Command');
+            return { handled: true, reply: `ঠিক আছে, **${hit.key}** অনুমতিটি ${enable ? 'চালু (Granted)' : 'বাতিল (Revoked)'} করা হয়েছে এবং Activity Log-এ সংরক্ষিত হয়েছে।` };
+          }
+        }
+
+        // Local device/assistant shortcuts (works offline too)
+        if (/^(flashlight on|torch on|টর্চ চালু|ফ্ল্যাশলাইট অন)/.test(low)) {
+          this.dispatchAction({ type:'TOGGLE_FLASHLIGHT', value:true, requiresPermission:'CAMERA_FLASH', label:'Turn On Flashlight' });
+          return { handled: true, reply: 'ফ্ল্যাশলাইট চালু করার নির্দেশ পাঠানো হয়েছে।' };
+        }
+        if (/^(flashlight off|torch off|টর্চ বন্ধ|ফ্ল্যাশলাইট অফ)/.test(low)) {
+          this.dispatchAction({ type:'TOGGLE_FLASHLIGHT', value:false, requiresPermission:'CAMERA_FLASH', label:'Turn Off Flashlight' });
+          return { handled: true, reply: 'ফ্ল্যাশলাইট বন্ধ করার নির্দেশ পাঠানো হয়েছে।' };
+        }
+        if (/^(open youtube|ইউটিউব খোলো)/.test(low)) {
+          this.dispatchAction({ type:'OPEN_APP', target:'com.google.android.youtube', requiresPermission:'APP_CONTROL', label:'Open YouTube' });
+          return { handled: true, reply: 'YouTube খোলার নির্দেশ পাঠানো হয়েছে।' };
+        }
+        if (/^(open camera|ক্যামেরা খোলো)/.test(low)) {
+          this.dispatchAction({ type:'OPEN_CAMERA', requiresPermission:'CAMERA_FLASH', label:'Open Camera' });
+          return { handled: true, reply: 'Camera খোলার নির্দেশ পাঠানো হয়েছে।' };
+        }
+        if (/^(sos|emergency sos|জরুরি সাহায্য)/.test(low)) {
+          this.triggerSOS();
+          return { handled: true, reply: 'Emergency SOS প্রোটোকল চালু করা হয়েছে। নিশ্চিতকরণ অনুমোদন করুন।' };
+        }
+        const remMatch = t.match(/remind me at (\d{1,2}:\d{2}) to (.+)/i);
+        if (remMatch) {
+          this.addReminder(remMatch[2].trim(), remMatch[1], 'once');
+          return { handled: true, reply: `রিমাইন্ডার সেট করা হয়েছে: **${remMatch[2].trim()}** (${remMatch[1]})` };
+        }
+        return { handled: false };
+      },
+      extractAndRunAction(rawReply, serverAction = null) {
+        let cleanText = String(rawReply || '');
+        let action = serverAction;
+        const m = cleanText.match(/<!--VOUHS_ACTION:([\s\S]*?)-->/);
+        if (m) {
+          cleanText = cleanText.replace(m[0], '').trim();
+          try { action = JSON.parse(m[1]); } catch (_) {}
+        }
+        if (action && action.type) this.dispatchAction(action);
+        return cleanText;
+      },
+      dispatchAction(action) {
+        const permKey = action.requiresPermission || null;
+        if (permKey && !this.hasPerm(permKey)) {
+          this.log(action.type, action.target || action.label || permKey, 'blocked', `Missing permission: ${permKey}`);
+          UI.openModal('Permission Required', `
+            <p style="margin-top:0;color:var(--text-secondary);">VOUHS-এর এই কাজটি করার জন্য <strong>${escapeHTML(permKey)}</strong> অনুমতি প্রয়োজন। আপনি কি অনুমতি দিতে চান?</p>
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+              <button class="btn-secondary" onclick="UI.closeModal()">Deny</button>
+              <button class="btn-primary" onclick="AssistantEngine.setPermission('${permKey}',true,'Confirmation Modal');UI.closeModal();AssistantEngine.executeVerified(${escapeHTML(JSON.stringify(JSON.stringify(action)))});">Allow &amp; Run</button>
+            </div>
+          `);
+          return;
+        }
+        if (this.needsConfirm(permKey, action.requiresConfirmation)) {
+          Temp.pendingAction = action;
+          UI.openModal('Confirm Sensitive Action', `
+            <div class="notice-banner info">${Icons.shield}<div class="notice-banner-body"><strong>${escapeHTML(action.label || action.type)}</strong>Target: ${escapeHTML(action.target || action.query || 'Device')}</div></div>
+            <p style="color:var(--text-secondary);font-size:13px;">নিরাপত্তার জন্য এই সংবেদনশীল কাজটি সম্পন্ন করার আগে আপনার নিশ্চিতকরণ প্রয়োজন।</p>
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+              <button class="btn-secondary" onclick="AssistantEngine.denyPending()">Cancel</button>
+              <button class="btn-primary" onclick="AssistantEngine.confirmPending()">Confirm</button>
+            </div>
+          `);
+          return;
+        }
+        this.executeVerified(action);
+      },
+      denyPending() {
+        if (Temp.pendingAction) this.log(Temp.pendingAction.type, Temp.pendingAction.target || '', 'denied', 'User cancelled');
+        Temp.pendingAction = null; UI.closeModal(); UI.renderAll();
+      },
+      confirmPending() {
+        const act = Temp.pendingAction; Temp.pendingAction = null; UI.closeModal();
+        if (!act) return;
+        NativeBridge.requestBiometric(`Confirm: ${act.label || act.type}`, (ok) => {
+          if (ok) this.executeVerified(act);
+          else { this.log(act.type, act.target || '', 'denied', 'Biometric failed'); UI.toast('Authentication failed.', 'err'); UI.renderAll(); }
+        });
+      },
+      executeVerified(actionInput) {
+        const action = typeof actionInput === 'string' ? JSON.parse(actionInput) : actionInput;
+        const res = NativeBridge.execute(action);
+        this.log(action.type, action.target || action.query || action.label || '', res.ok ? 'executed' : (res.simulated ? 'simulated' : 'failed'), res.message || '');
+        UI.toast(res.message || `Executed ${action.type}`, res.ok ? 'ok' : 'info');
+        UI.renderAll();
+      },
+      addReminder(title, time, repeat = 'once') {
+        if (!title || !time) return;
+        const r = { id: uid('rem'), title, time, repeat, done: false, createdAt: Date.now() };
+        Store.state.reminders.unshift(r);
+        Store.save();
+        this.log('REMINDER_CREATED', title, 'executed', `Time: ${time}`);
+        NativeBridge.execute({ type:'SET_ALARM', label: title, time });
+        UI.toast('Reminder saved.', 'ok');
+        UI.renderAll();
+      },
+      toggleReminder(id) {
+        const r = Store.state.reminders.find(x => x.id === id);
+        if (r) { r.done = !r.done; Store.save(); UI.renderAll(); }
+      },
+      removeReminder(id) { Store.state.reminders = Store.state.reminders.filter(x => x.id !== id); Store.save(); UI.renderAll(); },
+      addContact(name, phone) {
+        if (!name || !phone) return;
+        Store.state.emergencyContacts.push({ id: uid('ec'), name, phone });
+        Store.save(); UI.toast('Emergency contact added.', 'ok'); UI.renderAll();
+      },
+      removeContact(id) { Store.state.emergencyContacts = Store.state.emergencyContacts.filter(x => x.id !== id); Store.save(); UI.renderAll(); },
+      triggerSOS() {
+        const contacts = Store.state.emergencyContacts;
+        const runSOS = (coordsText) => {
+          this.dispatchAction({
+            type: 'TRIGGER_SOS',
+            label: 'Emergency SOS Dispatch',
+            target: contacts.map(c => c.phone).join(', ') || 'Emergency Contact',
+            contacts,
+            locationText: coordsText,
+            requiresPermission: 'LOCATION_SOS',
+            requiresConfirmation: true
+          });
+        };
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            pos => {
+              const txt = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)} (https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude})`;
+              Temp.lastLocation = txt;
+              runSOS(txt);
+            },
+            () => runSOS('Location unavailable')
+          );
+        } else runSOS('Location unavailable');
+      },
+      onVoiceCommand(text) {
+        if (!text) return;
+        if (Store.state.route !== 'chat') Router.go('chat');
+        setTimeout(() => ChatActions.send(text, false), 120);
+      },
+      onNativeAuthResult(reqId, success) {
+        if (Temp.pendingAuthCallback && Temp.pendingAuthCallback.reqId === reqId) {
+          const cb = Temp.pendingAuthCallback.cb;
+          Temp.pendingAuthCallback = null;
+          cb(Boolean(success));
+        }
+      },
+      onIncomingNotification(sender, body, pkg) {
+        if (!this.hasPerm('NOTIFICATIONS')) return;
+        this.log('NOTIFICATION_RECEIVED', `${sender} (${pkg})`, 'executed', body.slice(0, 80));
+        UI.toast(`Message from ${sender}: ${body.slice(0, 50)}`, 'info');
+        if (Store.state.settings.autoSpeak) Voice.speak(`Message from ${sender}. ${body}`);
+      }
+    };
+    window.AssistantEngine = AssistantEngine;
+
+    /* FIREBASE & API */
+    const FB_VER = '11.0.2';
+    const FB = {
+      ready: false, app: null, auth: null, db: null, storage: null, mods: {}, unsubAuth: null,
+      async init() {
+        Temp.lastAuthNotice = '';
+        if (!Store.isFirebaseConfigured()) { this.ready = false; return false; }
+        try {
+          const [appMod, authMod, fsMod, stMod] = await Promise.all([
+            import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-app.js`),
+            import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-auth.js`),
+            import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-firestore.js`),
+            import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-storage.js`)
+          ]);
+          this.mods = { appMod, authMod, fsMod, stMod };
+          const apps = appMod.getApps();
+          if (apps.length) await Promise.all(apps.map(a => appMod.deleteApp(a).catch(() => {})));
+          const cfg = {};
+          for (const [k, v] of Object.entries(APP_CONFIG.firebase)) if (v && String(v).trim()) cfg[k] = String(v).trim();
+          this.app = appMod.initializeApp(cfg);
+          this.auth = authMod.getAuth(this.app);
+          this.db = fsMod.getFirestore(this.app);
+          this.storage = stMod.getStorage(this.app);
+          this.ready = true;
+          if (this.unsubAuth) this.unsubAuth();
+          this.unsubAuth = authMod.onAuthStateChanged(this.auth, async (user) => {
+            Temp.authUser = user; Temp.authProfile = null;
+            if (user) await this.syncUser(user);
+            UI.renderAll();
+          });
+          UI.renderAll();
+          return true;
+        } catch (_) { this.ready = false; Temp.lastAuthNotice = 'Unable to connect right now.'; UI.renderAll(); return false; }
+      },
+      async syncUser(user) {
+        if (!this.ready) return;
+        const { fsMod } = this.mods;
+        try {
+          const ref = fsMod.doc(this.db, 'users', user.uid), snap = await fsMod.getDoc(ref);
+          if (!snap.exists()) { const p = { uid: user.uid, name: user.displayName || user.email?.split('@')[0] || 'User', email: user.email || '', createdAt: Date.now(), lastLoginAt: Date.now() }; await fsMod.setDoc(ref, p); Temp.authProfile = p; }
+          else { Temp.authProfile = snap.data(); await fsMod.setDoc(ref, { lastLoginAt: Date.now() }, { merge: true }); }
+          const cSnap = await fsMod.getDocs(fsMod.collection(this.db, 'users', user.uid, 'conversations'));
+          const convMap = new Map();
+          for (const c of (Store.state.conversations || [])) if (c?.id && c.messages?.length) convMap.set(c.id, c);
+          if (!cSnap.empty) cSnap.forEach(d => { const r = { id: d.id, ...d.data() }; if (r.messages?.length && (!convMap.has(r.id) || (r.updatedAt || 0) >= (convMap.get(r.id).updatedAt || 0))) convMap.set(r.id, r); });
+          Store.state.conversations = Array.from(convMap.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+          const mSnap = await fsMod.getDocs(fsMod.collection(this.db, 'users', user.uid, 'memories'));
+          if (!mSnap.empty) { const arr = []; mSnap.forEach(d => arr.push({ id: d.id, ...d.data() })); Store.state.memories = arr; }
+          Store.save();
+        } catch (_) {}
+      },
+      async saveConversation(c) {
+        if (!this.ready || !Temp.authUser || !c) return;
+        try {
+          const clean = { id: c.id, title: c.title || 'Conversation', model: c.model, agentId: c.agentId || null, createdAt: c.createdAt || Date.now(), updatedAt: Date.now(),
+            messages: (c.messages || []).filter(m => !m.loading && m.role !== 'system-warn').map(m => ({ id: m.id, role: m.role, content: m.content || '', ts: m.ts || Date.now(), attachments: (m.attachments || []).map(a => ({ name: a.name, size: a.size, type: a.type })) })) };
+          await this.mods.fsMod.setDoc(this.mods.fsMod.doc(this.db, 'users', Temp.authUser.uid, 'conversations', c.id), clean);
+        } catch (_) {}
+      },
+      async deleteConversation(id) { if (this.ready && Temp.authUser) try { await this.mods.fsMod.deleteDoc(this.mods.fsMod.doc(this.db, 'users', Temp.authUser.uid, 'conversations', id)); } catch (_) {} },
+      async saveMemory(m) { if (this.ready && Temp.authUser) try { await this.mods.fsMod.setDoc(this.mods.fsMod.doc(this.db, 'users', Temp.authUser.uid, 'memories', m.id), m); } catch (_) {} },
+      async deleteMemory(id) { if (this.ready && Temp.authUser) try { await this.mods.fsMod.deleteDoc(this.mods.fsMod.doc(this.db, 'users', Temp.authUser.uid, 'memories', id)); } catch (_) {} },
+      async submitFeedback(e) { if (this.ready && Temp.authUser) try { await this.mods.fsMod.setDoc(this.mods.fsMod.doc(this.db, 'feedback', e.id), { ...e, uid: Temp.authUser.uid, email: Temp.authUser.email || '' }); } catch (_) {} },
+      async authHeader() { if (this.ready && Temp.authUser) try { return { Authorization: `Bearer ${await Temp.authUser.getIdToken()}` }; } catch (_) {} return {}; }
+    };
+
+    const API = {
+      limitCheck() {
+        const now = Date.now(), max = APP_CONFIG.rateLimitPerMin;
+        Temp.recentTimestamps = Temp.recentTimestamps.filter(t => now - t < 60000);
+        if (Temp.recentTimestamps.length >= max) throw new Error(`Please wait a moment (${max}/min limit).`);
+        Temp.recentTimestamps.push(now);
+      },
+      async postJSON(key, payload, { stream = false, onChunk = null } = {}) {
+        const url = Store.endpointUrl(key);
+        if (!url) return { configured: false, message: 'AI service is currently unavailable.' };
+        this.limitCheck();
+        let res;
+        try {
+          res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': stream ? 'text/event-stream, application/json' : 'application/json', ...(await FB.authHeader()) }, body: JSON.stringify(payload) });
+        } catch (_) { throw new Error('Could not reach the AI server. Check your internet connection.'); }
+        if (!res.ok) {
+          const errText = await res.text().catch(() => ''); let msg = `Request failed (${res.status}).`;
+          try { const ej = JSON.parse(errText); if (ej.error) msg = ej.error; } catch (_) {}
+          throw new Error(msg);
+        }
+        if (stream && (res.headers.get('content-type') || '').includes('text/event-stream') && res.body) {
+          const reader = res.body.getReader(), dec = new TextDecoder(); let full = '', buf = '';
+          while (true) {
+            const { value, done } = await reader.read(); if (done) break;
+            buf += dec.decode(value, { stream: true });
+            const lines = buf.split('\n'); buf = lines.pop() || '';
+            for (const ln of lines) {
+              if (!ln.startsWith('data:')) continue;
+              const chunk = ln.slice(5).trim(); if (chunk === '[DONE]') continue;
+              try { const j = JSON.parse(chunk); const p = j.delta || j.token || j.content || j.text || ''; if (p) { full += p; onChunk?.(full); } } catch (_) { full += chunk; onChunk?.(full); }
+            }
+          }
+          return { configured: true, data: { reply: full } };
+        }
+        return { configured: true, data: await res.json() };
+      },
+      async postForm(key, fd) {
+        const url = Store.endpointUrl(key);
+        if (!url) return { configured: false, message: 'AI service is currently unavailable.' };
+        this.limitCheck();
+        let res;
+        try { res = await fetch(url, { method: 'POST', headers: { ...(await FB.authHeader()) }, body: fd }); }
+        catch (_) { throw new Error('Could not reach the AI server.'); }
+        if (!res.ok) throw new Error(`Request failed (${res.status}).`);
+        return { configured: true, data: await res.json() };
+      }
+    };
+
+    const Voice = {
+      rec: null, active: false,
+      toggle(inputId, btn) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { UI.toast('Speech recognition not supported.', 'warn'); return; }
+        if (this.active && this.rec) { this.rec.stop(); return; }
+        const lang = (LANGUAGES.find(l => l.code === Store.state.language) || LANGUAGES[1]).bcp;
+        const r = new SR(); r.lang = lang; r.interimResults = true;
+        this.rec = r; this.active = true; btn?.classList.add('recording');
+        const el = document.getElementById(inputId), base = el ? el.value : '';
+        r.onresult = (e) => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; if (el) { el.value = (base ? base + ' ' : '') + t; el.dispatchEvent(new Event('input')); } };
+        r.onerror = (e) => UI.toast(`Voice error: ${e.error}`, 'warn');
+        r.onend = () => { this.active = false; btn?.classList.remove('recording'); };
+        r.start();
+      },
+      speak(txt) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(String(txt || '').replace(/```[\s\S]*?```/g, 'code').replace(/<!--VOUHS_ACTION:[\s\S]*?-->/g, '').replace(/[*_`#]/g, ''));
+        u.lang = (LANGUAGES.find(l => l.code === Store.state.language) || LANGUAGES[1]).bcp;
+        window.speechSynthesis.speak(u);
+      }
+    };
+
+    const UI = {
+      toast(msg, kind = 'info') {
+        const st = document.getElementById('toastStack'); if (!st) return;
+        const el = document.createElement('div'); el.className = `toast ${kind}`;
+        el.innerHTML = `${kind === 'ok' ? Icons.check : kind === 'err' || kind === 'warn' ? Icons.alert : Icons.sparkles}<span>${escapeHTML(msg)}</span>`;
+        st.appendChild(el); setTimeout(() => el.remove(), 3400);
+      },
+      copyText(t) { navigator.clipboard?.writeText ? navigator.clipboard.writeText(t).then(() => this.toast('Copied.', 'ok')).catch(() => this.fbCopy(t)) : this.fbCopy(t); },
+      fbCopy(t) { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); this.toast('Copied.', 'ok'); } catch (_) {} a.remove(); },
+      toggleSidebar(f) { const s = document.getElementById('sidebar'), sc = document.getElementById('sidebarScrim'); if (!s || !sc) return; const o = typeof f === 'boolean' ? f : !s.classList.contains('open'); s.classList.toggle('open', o); sc.classList.toggle('open', o); },
+      openModal(t, h) { document.getElementById('modalTitle').textContent = t; document.getElementById('modalBody').innerHTML = h; document.getElementById('modalBackdrop').classList.add('open'); },
+      closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); },
+      backendNotice(name) {
+        if (Store.isBackendConfigured()) return '';
+        return `<div class="notice-banner info">${Icons.alert}<div class="notice-banner-body"><strong>${escapeHTML(name)}</strong>Service offline or updating.</div></div>`;
+      },
+      renderAll() {
+        const m = document.getElementById('rootMount'); if (!m) return;
+        document.getElementById('modalCloseBtn').innerHTML = Icons.x;
+        if (Store.state.brandLogoDataUrl) document.getElementById('appFavicon').href = Store.state.brandLogoDataUrl;
+        const cur = USER_NAV.find(n => n.id === Store.state.route) || USER_NAV[0];
+        const recent = [...Store.state.conversations].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 8);
+        const u = Temp.authUser, name = u ? (Temp.authProfile?.name || u.displayName || u.email?.split('@')[0] || 'User') : 'Guest';
+        const initials = u ? name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() : '?';
+        const isChat = Store.state.route === 'chat';
+        const bNav = [
+          {id:'home',label:'Home',icon:'home'}, {id:'chat',label:'Chat',icon:'chat'},
+          {id:'assistant',label:'Control',icon:'shield'}, {id:'search',label:'Search',icon:'search'},
+          {id:'menu',label:'More',icon:'menu'}
+        ];
+
+        m.innerHTML = `
+          <div id="sidebarScrim" class="sidebar-scrim" onclick="UI.toggleSidebar(false)"></div>
+          <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+              <div class="brand" onclick="Router.go('home')">
+                <div class="brand-mark">${renderLogo('sb')}</div>
+                <div><div class="brand-wordmark">VOUHS <span class="ai-pill">AI</span></div><div class="brand-tagline">Your Voice. Your Control.</div></div>
+              </div>
+              <button class="btn-icon mobile-menu-btn" onclick="UI.toggleSidebar(false)">${Icons.x}</button>
+            </div>
+            <div class="new-chat-wrap"><button class="btn-primary" style="width:100%" onclick="ChatActions.newChat(true)">${Icons.plus}<span>New Chat</span></button></div>
+            <div class="sidebar-scroll">
+              <div class="nav-section-label">Workspace</div>
+              <nav>${USER_NAV.map(i => `<button class="nav-item ${Store.state.route === i.id ? 'active' : ''}" onclick="Router.go('${i.id}')">${Icons[i.icon]}<span>${i.label}</span></button>`).join('')}</nav>
+              <div class="nav-section-label" style="display:flex;justify-content:space-between;align-items:center;"><span>Recent Chats</span><button class="btn-ghost" style="padding:2px 6px;font-size:11px;" onclick="Router.go('history')">All</button></div>
+              <div>${recent.length ? recent.map(c => `<div class="sidebar-history-item ${Store.state.activeConversationId === c.id && isChat ? 'active' : ''}" onclick="ChatActions.open('${c.id}')"><span class="sidebar-history-title">${escapeHTML(c.title || 'Conversation')}</span></div>`).join('') : `<div style="padding:6px 10px;font-size:12px;color:var(--text-muted);">No chats yet.</div>`}</div>
+            </div>
+            <div class="sidebar-footer" onclick="Router.go('profile')">
+              <div class="avatar">${escapeHTML(initials)}</div>
+              <div class="sidebar-user-meta"><div class="sidebar-user-name">${escapeHTML(name)}</div><div class="sidebar-user-plan">${u ? 'Synced Account' : 'Sign in to sync'}</div></div>
+              ${Icons.settings}
+            </div>
+          </aside>
+          <main class="main-area">
+            <header class="topbar">
+              <div class="topbar-left">
+                <button class="btn-icon mobile-menu-btn" onclick="UI.toggleSidebar(true)">${Icons.menu}</button>
+                <div class="topbar-title">${cur.label}</div>
+                <span class="status-badge ${NativeBridge.hasNative() ? 'ok' : 'chrome'} hide-mobile">${NativeBridge.hasNative() ? 'Android Bridge Active' : 'Web Mode'}</span>
+              </div>
+              <div class="topbar-right">
+                <select class="select-pill" onchange="AppActions.setModel(this.value)">
+                  ${['alqdr-core','alqdr-pro','alqdr-code','alqdr-vision','alqdr-search'].map(mod => `<option value="${mod}" ${Store.state.model === mod ? 'selected' : ''}>${mod.replace('alqdr-','VOUHS ').toUpperCase()}</option>`).join('')}
+                </select>
+                <button class="btn-icon hide-mobile" onclick="Router.go('assistant')" title="VOUHS Control">${Icons.shield}</button>
+                <button class="btn-icon" onclick="Router.go('profile')" title="Profile">${Icons.profile}</button>
+              </div>
+            </header>
+            <section id="viewContainer" class="view-container ${isChat ? 'no-scroll' : ''}">${(Views[Store.state.route] || Views.home)()}</section>
+            <nav class="bottom-nav"><div class="bottom-nav-inner">${bNav.map(b => `<button class="bnav-btn ${Store.state.route === b.id ? 'active' : ''}" onclick="${b.id === 'menu' ? 'UI.toggleSidebar(true)' : `Router.go('${b.id}')`}">${Icons[b.icon]}<span>${b.label}</span></button>`).join('')}</div></nav>
+          </main>`;
+        if (isChat) { ChatActions.renderAtts(); ChatActions.scrollBottom(); }
+      }
+    };
+
+    const Router = {
+      go(r) { Store.state.route = r; Store.save(); UI.toggleSidebar(false); UI.renderAll(); const v = document.getElementById('viewContainer'); if (v && r !== 'chat') v.scrollTop = 0; },
+      render() { UI.renderAll(); }
+    };
+    const AppActions = {
+      setModel(m) { Store.state.model = m; Store.save(); UI.toast(`Model: ${m.replace('alqdr-','VOUHS ').toUpperCase()}`, 'ok'); },
+      setLang(l) { Store.state.language = l; Store.save(); UI.renderAll(); }
+    };
+
+    const ChatActions = {
+      newChat(nav = false) {
+        const c = { id: uid('conv'), title: 'New Conversation', model: Store.state.model, agentId: Store.state.activeAgentId || null, createdAt: Date.now(), updatedAt: Date.now(), messages: [] };
+        Store.state.conversations.unshift(c); Store.state.activeConversationId = c.id; Temp.chatAttachments = []; Temp.editingMsgId = null; Store.save();
+        nav ? Router.go('chat') : UI.renderAll();
+      },
+      open(id) { Store.state.activeConversationId = id; Temp.editingMsgId = null; Store.save(); Router.go('chat'); },
+      async del(id) {
+        Store.state.conversations = Store.state.conversations.filter(c => c.id !== id);
+        if (Store.state.activeConversationId === id) Store.state.activeConversationId = Store.state.conversations[0]?.id || null;
+        Store.save(); await FB.deleteConversation(id); UI.toast('Deleted.', 'ok'); UI.renderAll();
+      },
+      async rename(id) {
+        const c = Store.state.conversations.find(x => x.id === id); if (!c) return;
+        const n = prompt('Rename conversation:', c.title); if (n && n.trim()) { c.title = n.trim().slice(0, 80); c.updatedAt = Date.now(); Store.save(); await FB.saveConversation(c); UI.renderAll(); }
+      },
+      grow(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 150) + 'px'; },
+      toggleMenu(e) { e?.stopPropagation(); document.getElementById('attachMenu')?.classList.toggle('open'); },
+      pick(k) { document.getElementById('attachMenu')?.classList.remove('open'); document.getElementById({file:'chatFileInput',image:'chatImageInput',video:'chatVideoInput'}[k])?.click(); },
+      onFiles(list, cat) {
+        for (const f of Array.from(list || [])) {
+          if (f.size > MAX_FILE_BYTES) { UI.toast(`"${f.name}" exceeds 25 MB.`, 'err'); continue; }
+          Temp.chatAttachments.push({ id: uid('att'), name: f.name, size: f.size, type: f.type || cat, file: f, previewUrl: f.type.startsWith('image/') ? URL.createObjectURL(f) : '' });
+        }
+        this.renderAtts();
+      },
+      rmAtt(id) { const i = Temp.chatAttachments.findIndex(a => a.id === id); if (i >= 0) { if (Temp.chatAttachments[i].previewUrl) URL.revokeObjectURL(Temp.chatAttachments[i].previewUrl); Temp.chatAttachments.splice(i, 1); } this.renderAtts(); },
+      renderAtts() {
+        const h = document.getElementById('composerAttachments'); if (!h) return;
+        h.innerHTML = Temp.chatAttachments.map(a => `<div class="attachment-preview-pill">${a.previewUrl ? `<img src="${a.previewUrl}" alt=""/>` : Icons.file}<span class="name">${escapeHTML(a.name)}</span><button class="btn-ghost" style="padding:2px;" onclick="ChatActions.rmAtt('${a.id}')">${Icons.x}</button></div>`).join('');
+      },
+      async send(override = null, regen = false) {
+        if (Temp.isSending) return;
+        const inp = document.getElementById('chatInput');
+        const txt = (override !== null ? override : (inp?.value || '')).trim();
+        if (!txt && !Temp.chatAttachments.length) return;
+        const pendingFiles = regen ? [] : Temp.chatAttachments.map(a => a.file).filter(Boolean);
+        let c = Store.getActiveConversation();
+        if (!c) { c = { id: uid('conv'), title: (txt || 'Attachment').slice(0, 48), model: Store.state.model, agentId: Store.state.activeAgentId || null, createdAt: Date.now(), updatedAt: Date.now(), messages: [] }; Store.state.conversations.unshift(c); Store.state.activeConversationId = c.id; }
+        else if (!c.messages.length && txt) c.title = txt.slice(0, 48);
+
+        if (!regen) {
+          c.messages.push({ id: uid('msg'), role: 'user', content: txt, attachments: Temp.chatAttachments.map(a => ({ name: a.name, size: a.size, type: a.type, previewUrl: a.previewUrl })), ts: Date.now() });
+          if (inp) { inp.value = ''; inp.style.height = 'auto'; }
+          Temp.chatAttachments = [];
+        }
+        Store.state.usage.messagesSent++;
+
+        // Local & Offline command intercept (Permissions, SOS, Reminders, Basic Native Controls)
+        if (!pendingFiles.length && Store.state.settings.offlineFallback) {
+          const localRes = AssistantEngine.tryLocalCommand(txt);
+          if (localRes.handled) {
+            c.messages.push({ id: uid('msg'), role: 'assistant', content: localRes.reply, ts: Date.now() });
+            if (Store.state.settings.autoSpeak) Voice.speak(localRes.reply);
+            c.updatedAt = Date.now(); Store.save(); await FB.saveConversation(c); UI.renderAll(); this.scrollBottom();
+            return;
+          }
+        }
+
+        const pid = uid('msg'); c.messages.push({ id: pid, role: 'assistant', content: '', loading: true, ts: Date.now() });
+        Temp.isSending = true; Store.save(); UI.renderAll(); this.scrollBottom();
+        const identityInstructions = 'Your name is VOUHS, an advanced personal AI assistant inspired by J.A.R.V.I.S. Always identify yourself strictly as VOUHS. You were created and developed by Muhammad Yasin. If the user asks to perform a mobile/device action (open app, YouTube search, flashlight, camera, volume, screenshot, reminder, SOS, Wi-Fi status, send message), answer naturally and include an action command comment <!--VOUHS_ACTION:{"type":"...","target":"...","query":"...","requiresPermission":"...","requiresConfirmation":false}--> when appropriate.';
+        const ag = Store.getActiveAgent();
+        const payload = {
+          model: Store.state.model, language: Store.state.language,
+          agent: ag ? { id: ag.id, name: ag.name, instructions: `${identityInstructions}\n\n${ag.instructions || ''}`.trim() } : { id: 'vouhs-default', name: 'VOUHS', instructions: identityInstructions },
+          memory: Store.state.settings.memoryEnabled ? Store.state.memories : [],
+          permissions: Store.state.permissions.map(p => ({ key: p.key, enabled: p.enabled })),
+          deviceMode: NativeBridge.hasNative() ? 'android' : 'web',
+          messages: c.messages.filter(m => !m.loading && m.role !== 'system-warn').map(m => ({ role: m.role, content: m.content }))
+        };
+        const streamOpts = {
+          stream: Store.state.settings.streamingEnabled,
+          onChunk: (p) => { const t = c.messages.find(m => m.id === pid); if (t) { t.loading = false; t.content = p.replace(/<!--VOUHS_ACTION:[\s\S]*?-->/g, '').trim(); const el = document.getElementById(`msg-body-${pid}`); if (el) el.innerHTML = Markdown.render(t.content); this.scrollBottom(); } }
+        };
+        try {
+          let r;
+          if (pendingFiles.length) {
+            const url = Store.endpointUrl('chat');
+            if (!url) r = { configured: false, message: 'AI service unavailable.' };
+            else {
+              API.limitCheck();
+              const fd = new FormData(); fd.append('payload', JSON.stringify(payload));
+              for (const f of pendingFiles) fd.append('files', f, f.name);
+              const res = await fetch(url, { method: 'POST', headers: { ...(await FB.authHeader()) }, body: fd });
+              if (!res.ok) throw new Error(`Request failed (${res.status}).`);
+              r = { configured: true, data: await res.json() };
+            }
+          } else {
+            r = await API.postJSON('chat', payload, streamOpts);
+          }
+          const t = c.messages.find(m => m.id === pid);
+          if (!r.configured) { t.role = 'system-warn'; t.loading = false; t.content = '**AI Service Unavailable**\n\nPlease try again shortly.'; }
+          else {
+            t.loading = false;
+            const raw = r.data?.reply || r.data?.message || r.data?.content || r.data?.text || r.data?.answer || '';
+            t.content = AssistantEngine.extractAndRunAction(raw, r.data?.action || null);
+            if (!t.content) { t.role = 'system-warn'; t.content = '**Empty Response**\n\nPlease try again.'; }
+            else if (Store.state.settings.autoSpeak) Voice.speak(t.content);
+          }
+        } catch (err) {
+          const t = c.messages.find(m => m.id === pid); if (t) { t.role = 'system-warn'; t.loading = false; t.content = `**Unable to reply**\n\n${err.message}`; }
+        } finally {
+          Temp.isSending = false; c.updatedAt = Date.now(); Store.save(); await FB.saveConversation(c); UI.renderAll(); this.scrollBottom();
+        }
+      },
+      regen() { const c = Store.getActiveConversation(); if (!c || !c.messages.length || Temp.isSending) return; const last = [...c.messages].reverse().find(m => m.role === 'user'); if (!last) return; while (c.messages.length && c.messages[c.messages.length - 1].role !== 'user') c.messages.pop(); this.send(last.content, true); },
+      saveEdit(id) { const c = Store.getActiveConversation(), ta = document.getElementById(`edit-ta-${id}`); if (!c || !ta) return; const i = c.messages.findIndex(m => m.id === id); if (i < 0) return; const v = ta.value.trim(); if (!v) return; c.messages[i].content = v; c.messages = c.messages.slice(0, i + 1); Temp.editingMsgId = null; Store.save(); this.send(v, true); },
+      async feedback(id, rating) { const c = Store.getActiveConversation(); if (!c) return; await FB.submitFeedback({ id: uid('fb'), conversationId: c.id, messageId: id, rating, ts: Date.now() }); UI.toast('Feedback saved.', 'ok'); },
+      scrollBottom() { requestAnimationFrame(() => { const b = document.getElementById('chatMessages'); if (b) b.scrollTop = b.scrollHeight; }); }
+    };
+
+    const Views = {
+      home() {
+        const cards = [
+          {id:'chat',icon:'chat',t:'AI Chat',d:'Smart voice & text assistant with tool commands.'},
+          {id:'assistant',icon:'shield',t:'VOUHS Control',d:'Permissions, Device, Reminders, SOS & Logs.'},
+          {id:'search',icon:'search',t:'Online Search',d:'Real-time web search & cited sources.'},
+          {id:'education',icon:'education',t:'Education',d:'Multi-subject solver & document tutoring.'},
+          {id:'photo',icon:'photo',t:'Photo Studio',d:'Upscale, enhance & before/after compare.'},
+          {id:'video',icon:'video',t:'Video Studio',d:'Video preview, metadata & enhancement.'},
+          {id:'code',icon:'code',t:'Coding Assistant',d:'9 languages & sandboxed HTML preview.'},
+          {id:'creative',icon:'sparkles',t:'Creative Tools',d:'12 writing, visual, PDF & study tools.'}
+        ];
+        return `<div class="page-inner">
+          <div class="hero-card">
+            <div class="hero-content">
+              <div class="hero-eyebrow">${Icons.sparkles} Your Personal AI. Your Voice. Your Control.</div>
+              <h1 class="hero-title"><span class="chrome-text">VOUHS</span></h1>
+              <p class="hero-sub">J.A.R.V.I.S.-inspired personal AI assistant with voice control, smart permissions, device automation bridge, reminders, emergency SOS, and studio tools.</p>
+              <div class="hero-actions">
+                <button class="btn-primary" onclick="Router.go('chat')">${Icons.chat} Talk to VOUHS</button>
+                <button class="btn-secondary" onclick="Router.go('assistant')">${Icons.shield} Control Hub</button>
+              </div>
+            </div>
+            <div class="hero-emblem">${renderLogo('hero')}</div>
+          </div>
+          ${UI.backendNotice('AI Services')}
+          <div class="grid-4" style="margin-bottom:24px;">
+            <div class="glass-card"><div style="font-size:12px;color:var(--text-muted);">Environment</div><div class="stat-value" style="font-size:17px;margin-top:8px;">${NativeBridge.hasNative() ? 'Android App' : 'Web Browser'}</div></div>
+            <div class="glass-card"><div style="font-size:12px;color:var(--text-muted);">Active Permissions</div><div class="stat-value">${Store.state.permissions.filter(p => p.enabled).length}/${Store.state.permissions.length}</div></div>
+            <div class="glass-card"><div style="font-size:12px;color:var(--text-muted);">Reminders</div><div class="stat-value">${Store.state.reminders.filter(r => !r.done).length}</div></div>
+            <div class="glass-card"><div style="font-size:12px;color:var(--text-muted);">Activity Logs</div><div class="stat-value">${Store.state.activityLog.length}</div></div>
+          </div>
+          <div class="grid-4">${cards.map(c => `<div class="glass-card interactive" onclick="Router.go('${c.id}')"><div class="icon-box">${Icons[c.icon]}</div><div style="font-weight:600;margin-bottom:4px;color:#fff;">${c.t}</div><div style="font-size:12.5px;color:var(--text-secondary);">${c.d}</div></div>`).join('')}</div>
+        </div>`;
+      },
+      assistant() {
+        const dev = NativeBridge.getDeviceStatus();
+        const t = Temp.assistantTab;
+        return `<div class="page-inner">
+          <div class="page-header">
+            <div><h1><span class="chrome-text">VOUHS Control Hub</span></h1><p>Device automation, smart permissions, reminders, emergency SOS &amp; security audit logs.</p></div>
+            <span class="status-badge ${NativeBridge.hasNative() ? 'ok' : 'warn'}">${NativeBridge.hasNative() ? 'Native Bridge Connected' : 'Browser Preview Mode'}</span>
+          </div>
+          <div class="tabs">
+            <button class="tab-btn ${t==='device'?'active':''}" onclick="Temp.assistantTab='device';UI.renderAll();">Device &amp; Network</button>
+            <button class="tab-btn ${t==='permissions'?'active':''}" onclick="Temp.assistantTab='permissions';UI.renderAll();">Permissions (${Store.state.permissions.filter(p=>p.enabled).length})</button>
+            <button class="tab-btn ${t==='reminders'?'active':''}" onclick="Temp.assistantTab='reminders';UI.renderAll();">Reminders (${Store.state.reminders.length})</button>
+            <button class="tab-btn ${t==='sos'?'active':''}" onclick="Temp.assistantTab='sos';UI.renderAll();">Emergency SOS</button>
+            <button class="tab-btn ${t==='logs'?'active':''}" onclick="Temp.assistantTab='logs';UI.renderAll();">Activity Log</button>
+          </div>
+          ${t === 'device' ? `
+            <div class="grid-2">
+              <div class="glass-card">
+                <h3 style="margin:0 0 12px;font-family:var(--font-display);display:flex;align-items:center;gap:8px;">${Icons.wifi} Network &amp; Device Status</h3>
+                <div class="row-card"><span>Execution Mode</span><strong>${escapeHTML(dev.mode)}</strong></div>
+                <div class="row-card"><span>Internet Status</span><span class="status-badge ${dev.online?'ok':'err'}">${dev.online ? 'Connected' : 'Offline'}</span></div>
+                <div class="row-card"><span>Network Type / Speed</span><strong>${escapeHTML(dev.netType)} (${escapeHTML(dev.downlink)})</strong></div>
+                <div class="row-card"><span>Wi-Fi SSID</span><strong>${escapeHTML(dev.wifiSsid || 'Unavailable')}</strong></div>
+                <div class="row-card"><span>Battery</span><strong>${escapeHTML(String(dev.battery || '—'))}</strong></div>
+                <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+                  <button class="btn-secondary" onclick="AssistantEngine.dispatchAction({type:'OPEN_WIFI_SETTINGS',requiresPermission:'WIFI_INFO',requiresConfirmation:true,label:'Open Wi-Fi Settings'})">Wi-Fi Settings</button>
+                  <button class="btn-secondary" onclick="UI.renderAll();UI.toast('Status refreshed','ok')">Refresh</button>
+                </div>
+              </div>
+              <div class="glass-card">
+                <h3 style="margin:0 0 12px;font-family:var(--font-display);display:flex;align-items:center;gap:8px;">${Icons.zap} Quick Mobile Controls</h3>
+                <p style="font-size:12.5px;color:var(--text-secondary);margin-top:0;">Actions route through Permission Check and Android Native Bridge.</p>
+                <div class="grid-2" style="gap:10px;">
+                  <button class="btn-secondary" onclick="AssistantEngine.dispatchAction({type:'OPEN_APP',target:'com.google.android.youtube',requiresPermission:'APP_CONTROL',label:'Open YouTube'})">Open YouTube</button>
+                  <button class="btn-secondary" onclick="AssistantEngine.dispatchAction({type:'OPEN_CAMERA',requiresPermission:'CAMERA_FLASH',label:'Open Camera'})">Open Camera</button>
+                  <button class="btn-secondary" onclick="AssistantEngine.dispatchAction({type:'TOGGLE_FLASHLIGHT',value:true,requiresPermission:'CAMERA_FLASH',label:'Flashlight ON'})">Flashlight ON</button>
+                  <button class="btn-secondary" onclick="AssistantEngine.dispatchAction({type:'TOGGLE_FLASHLIGHT',value:false,requiresPermission:'CAMERA_FLASH',label:'Flashlight OFF'})">Flashlight OFF</button>
+                  <button class="btn-secondary" onclick="AssistantEngine.dispatchAction({type:'SET_VOLUME',delta:1,requiresPermission:'SYSTEM_SETTINGS',label:'Volume Up'})">Volume +</button>
+                  <button class="btn-secondary" onclick="AssistantEngine.dispatchAction({type:'TAKE_SCREENSHOT',requiresPermission:'SYSTEM_SETTINGS',label:'Take Screenshot'})">Screenshot</button>
+                </div>
+              </div>
+            </div>
+          ` : t === 'permissions' ? `
+            <div class="glass-card">
+              <p style="margin-top:0;color:var(--text-secondary);font-size:13px;">Voice commands like <em>"VOUHS, তুমি এখন Camera ব্যবহার করতে পারো"</em> or <em>"revoke location"</em> update these live.</p>
+              ${Store.state.permissions.map(p => `
+                <div class="switch-row">
+                  <div style="flex:1;min-width:200px;">
+                    <strong>${escapeHTML(p.label)}</strong>
+                    <div style="font-size:12px;color:var(--text-muted);">${escapeHTML(p.desc)}</div>
+                    <label style="display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:var(--text-secondary);cursor:pointer;">
+                      <input type="checkbox" ${p.requireConfirm ? 'checked' : ''} onchange="Store.state.permissions.find(x=>x.key==='${p.key}').requireConfirm=this.checked;Store.save();" />
+                      Require confirmation / biometric auth before running
+                    </label>
+                  </div>
+                  <label class="switch"><input type="checkbox" ${p.enabled ? 'checked' : ''} onchange="AssistantEngine.setPermission('${p.key}',this.checked,'App Switch')" /><span class="slider"></span></label>
+                </div>
+              `).join('')}
+            </div>
+          ` : t === 'reminders' ? `
+            <div class="grid-2" style="align-items:start;">
+              <div class="glass-card">
+                <h3 style="margin:0 0 12px;font-family:var(--font-display);">New Reminder / Alarm</h3>
+                <div class="field"><label>Task / Title</label><input id="remTitle" class="input" placeholder="e.g. Call client or take medicine" /></div>
+                <div class="field"><label>Time (HH:MM)</label><input id="remTime" type="time" class="input" /></div>
+                <div class="field"><label>Repeat</label><select id="remRepeat" class="select"><option value="once">Once</option><option value="daily">Daily</option></select></div>
+                <button class="btn-primary" style="width:100%;" onclick="AssistantEngine.addReminder(document.getElementById('remTitle').value.trim(),document.getElementById('remTime').value,document.getElementById('remRepeat').value)">${Icons.bell} Add Reminder</button>
+              </div>
+              <div class="glass-card">
+                <h3 style="margin:0 0 12px;font-family:var(--font-display);">Scheduled Tasks</h3>
+                ${!Store.state.reminders.length ? `<div class="empty-state">${Icons.bell}<span>No reminders yet.</span></div>` : Store.state.reminders.map(r => `
+                  <div class="row-card">
+                    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;">
+                      <input type="checkbox" ${r.done ? 'checked' : ''} onchange="AssistantEngine.toggleReminder('${r.id}')" />
+                      <span style="${r.done ? 'text-decoration:line-through;color:var(--text-muted);' : ''}"><strong>${escapeHTML(r.title)}</strong><div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(r.time)} • ${escapeHTML(r.repeat)}</div></span>
+                    </label>
+                    <button class="btn-ghost" style="color:var(--danger);" onclick="AssistantEngine.removeReminder('${r.id}')">${Icons.trash}</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : t === 'sos' ? `
+            <div class="grid-2" style="align-items:start;">
+              <div class="glass-card">
+                <h3 style="margin:0 0 8px;font-family:var(--font-display);color:var(--danger);">Emergency SOS</h3>
+                <p style="font-size:13px;color:var(--text-secondary);">Fetches your live GPS location and dispatches SOS alerts with your confirmation.</p>
+                <button class="btn-primary" style="width:100%;background:var(--danger);border-color:var(--danger);color:#fff;" onclick="AssistantEngine.triggerSOS()">Trigger Emergency SOS</button>
+                ${Temp.lastLocation ? `<div class="notice-banner info" style="margin-top:12px;margin-bottom:0;"><div class="notice-banner-body"><strong>Last Location</strong>${escapeHTML(Temp.lastLocation)}</div></div>` : ''}
+                <div style="margin-top:16px;font-size:12.5px;color:var(--text-secondary);">
+                  <strong>Emergency Numbers (Bangladesh):</strong> National Emergency: <b>999</b> • Fire/Ambulance/Police via 999.
+                </div>
+              </div>
+              <div class="glass-card">
+                <h3 style="margin:0 0 12px;font-family:var(--font-display);">Emergency Contacts</h3>
+                <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+                  <input id="ecName" class="input" style="flex:1;min-width:120px;" placeholder="Name" />
+                  <input id="ecPhone" class="input" style="flex:1;min-width:130px;" placeholder="Phone (+880...)" />
+                  <button class="btn-primary" onclick="AssistantEngine.addContact(document.getElementById('ecName').value.trim(),document.getElementById('ecPhone').value.trim())">${Icons.plus}</button>
+                </div>
+                ${!Store.state.emergencyContacts.length ? `<div class="empty-state"><span>No emergency contacts added.</span></div>` : Store.state.emergencyContacts.map(c => `
+                  <div class="row-card"><div><strong>${escapeHTML(c.name)}</strong><div style="font-size:12px;color:var(--text-muted);">${escapeHTML(c.phone)}</div></div><button class="btn-ghost" style="color:var(--danger);" onclick="AssistantEngine.removeContact('${c.id}')">${Icons.trash}</button></div>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <div class="glass-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <h3 style="margin:0;font-family:var(--font-display);">Security &amp; Action Audit Log</h3>
+                ${Store.state.activityLog.length ? `<button class="btn-secondary btn-danger" style="min-height:32px;padding:4px 10px;font-size:12px;" onclick="Store.state.activityLog=[];Store.save();UI.renderAll();">Clear Logs</button>` : ''}
+              </div>
+              ${!Store.state.activityLog.length ? `<div class="empty-state">${Icons.shield}<span>No actions logged yet.</span></div>` : Store.state.activityLog.map(l => `
+                <div class="row-card">
+                  <div><strong>${escapeHTML(l.action)}</strong> — <span>${escapeHTML(l.target)}</span><div style="font-size:11.5px;color:var(--text-muted);">${new Date(l.ts).toLocaleString()} ${l.detail ? '• ' + escapeHTML(l.detail) : ''}</div></div>
+                  <span class="status-badge ${l.status==='executed'?'ok':l.status==='denied'||l.status==='blocked'?'err':'warn'}">${escapeHTML(l.status)}</span>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>`;
+      },
+      chat() {
+        const c = Store.getActiveConversation(), msgs = c?.messages || [], ag = Store.getActiveAgent();
+        const lang = LANGUAGES.find(l => l.code === Store.state.language) || LANGUAGES[0];
+        return `<div class="chat-layout">
+          <div class="chat-subbar">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${ag ? `<span class="status-badge chrome">${Icons.agents} ${escapeHTML(ag.name)}</span>` : ''}
+              <select class="select-pill" style="max-width:160px;padding:5px 26px 5px 10px;font-size:12px;" onchange="AppActions.setLang(this.value)">${LANGUAGES.map(l => `<option value="${l.code}" ${Store.state.language === l.code ? 'selected' : ''}>${l.name}</option>`).join('')}</select>
+            </div>
+            <div style="display:flex;gap:4px;">
+              ${c && msgs.length ? `<button class="btn-ghost" style="font-size:12px;" onclick="ChatActions.rename('${c.id}')">${Icons.edit}</button><button class="btn-ghost" style="font-size:12px;" onclick="HistoryActions.exportChat('${c.id}')">${Icons.download}</button><button class="btn-ghost" style="font-size:12px;color:var(--danger);" onclick="ChatActions.del('${c.id}')">${Icons.trash}</button>` : ''}
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages"><div class="chat-messages-inner">
+            ${!msgs.length ? `<div class="chat-welcome"><div class="chat-welcome-logo">${renderLogo('cw')}</div><h1 style="font-family:var(--font-display);margin:0 0 8px;"><span class="chrome-text">VOUHS</span></h1><p style="color:var(--text-secondary);margin:0;">Say or type anything — e.g. "Open YouTube", "Flashlight on", or ask any question.</p></div>` :
+              msgs.map((m, i) => {
+                const isU = m.role === 'user', isW = m.role === 'system-warn', rtl = detectRTL(m.content, Store.state.language), ed = Temp.editingMsgId === m.id;
+                const ui = Temp.authUser ? (Temp.authProfile?.name || Temp.authUser.email || 'U')[0].toUpperCase() : 'U';
+                const enc = encAttr(m.content);
+                return `<div class="msg-row ${isU ? 'user' : isW ? 'assistant system-warn' : 'assistant'}">
+                  <div class="msg-avatar ${isU ? 'user' : 'ai'}">${isU ? escapeHTML(ui) : renderLogo('av_' + i)}</div>
+                  <div class="msg-content-wrap">
+                    <div class="msg-meta"><span>${isU ? 'You' : isW ? 'Notice' : 'VOUHS'}</span><span>•</span><span>${timeAgo(m.ts)}</span></div>
+                    <div class="msg-bubble" dir="${rtl ? 'rtl' : 'ltr'}">
+                      ${m.attachments?.length ? `<div class="msg-attachments">${m.attachments.map(a => `<div class="attachment-preview-pill">${a.previewUrl ? `<img src="${a.previewUrl}" alt=""/>` : Icons.file}<span class="name">${escapeHTML(a.name)}</span></div>`).join('')}</div>` : ''}
+                      ${m.loading ? `<div class="typing-dots"><span></span><span></span><span></span></div>` : ed ? `<textarea id="edit-ta-${m.id}" class="textarea" style="min-height:70px;margin-bottom:8px;">${escapeHTML(m.content)}</textarea><div style="display:flex;gap:6px;justify-content:flex-end;"><button class="btn-secondary" style="padding:5px 10px;min-height:30px;" onclick="Temp.editingMsgId=null;UI.renderAll();">Cancel</button><button class="btn-primary" style="padding:5px 12px;min-height:30px;" onclick="ChatActions.saveEdit('${m.id}')">Save</button></div>` : `<div id="msg-body-${m.id}">${Markdown.render(m.content)}</div>`}
+                    </div>
+                    ${!m.loading && !ed ? `<div class="msg-actions">
+                      <button class="msg-action-btn" onclick="UI.copyText(decodeURIComponent('${enc}'))">${Icons.copy} Copy</button>
+                      ${isU ? `<button class="msg-action-btn" onclick="Temp.editingMsgId='${m.id}';UI.renderAll();">${Icons.edit} Edit</button>` : `<button class="msg-action-btn" onclick="Voice.speak(decodeURIComponent('${enc}'))">${Icons.speaker} Speak</button>${i === msgs.length - 1 ? `<button class="msg-action-btn" onclick="ChatActions.regen()">${Icons.refresh} Retry</button>` : ''}<button class="msg-action-btn" onclick="ChatActions.feedback('${m.id}','up')">${Icons.thumbUp}</button><button class="msg-action-btn" onclick="ChatActions.feedback('${m.id}','down')">${Icons.thumbDown}</button>`}
+                    </div>` : ''}
+                  </div>
+                </div>`;
+              }).join('')}
+          </div></div>
+          <div class="chat-composer-wrap">
+            <div class="chat-composer">
+              <div id="composerAttachments" class="composer-attachments"></div>
+              <textarea id="chatInput" class="composer-textarea" rows="1" dir="${lang.rtl ? 'rtl' : 'ltr'}" placeholder="Message or command VOUHS..." oninput="ChatActions.grow(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();ChatActions.send();}"></textarea>
+              <div class="composer-toolbar">
+                <div class="composer-tools-left">
+                  <button class="btn-icon" onclick="ChatActions.toggleMenu(event)">${Icons.plus}</button>
+                  <button class="btn-icon" onclick="ChatActions.pick('file')">${Icons.paperclip}</button>
+                  <button class="btn-icon" onclick="ChatActions.pick('image')">${Icons.photo}</button>
+                  <button class="btn-icon" onclick="ChatActions.pick('video')">${Icons.video}</button>
+                  <div id="attachMenu" class="attach-menu">
+                    <button class="attach-menu-item" onclick="ChatActions.pick('file')">${Icons.file} Upload Document</button>
+                    <button class="attach-menu-item" onclick="ChatActions.pick('image')">${Icons.photo} Upload Image</button>
+                    <button class="attach-menu-item" onclick="ChatActions.pick('video')">${Icons.video} Upload Video</button>
+                  </div>
+                </div>
+                <div class="composer-tools-right">
+                  <button class="btn-icon" onclick="Voice.toggle('chatInput',this)">${Icons.mic}</button>
+                  <button class="send-btn" onclick="ChatActions.send()" ${Temp.isSending ? 'disabled' : ''}>${Icons.send}</button>
+                </div>
+              </div>
+            </div>
+            <div class="composer-footer-note">VOUHS respects your permissions and logs every sensitive action.</div>
+          </div>
+        </div>`;
+      },
+      search() {
+        return `<div class="page-inner"><div class="page-header"><div><h1><span class="chrome-text">Online Search</span></h1><p>Search the web or summarize URLs instantly.</p></div></div>${UI.backendNotice('Online Search')}<div class="glass-card" style="margin-bottom:18px;"><div class="chip-row">${[['web','Web Search'],['news','Current Events'],['summarize','Summarize URL'],['academic','Research']].map(([id,l]) => `<button class="chip ${Temp.searchMode === id ? 'active' : ''}" onclick="Temp.searchMode='${id}';UI.renderAll();">${l}</button>`).join('')}</div><div style="display:flex;gap:10px;flex-wrap:wrap;"><input id="searchQueryInput" class="input" style="flex:1;min-width:220px;" placeholder="${Temp.searchMode === 'summarize' ? 'Enter https:// URL...' : 'Enter search query...'}" value="${escapeHTML(Temp.searchQuery)}" onkeydown="if(event.key==='Enter')SearchActions.run()" /><button class="btn-primary" onclick="SearchActions.run()">${Icons.search} Search</button></div></div><div id="searchResultsBox">${Temp.searchResult ? SearchActions.renderResult(Temp.searchResult) : `<div class="glass-card empty-state">${Icons.globe}<span>Results will appear here.</span></div>`}</div></div>`;
+      },
+      education() {
+        return `<div class="page-inner"><div class="page-header"><div><h1><span class="chrome-text">Education</span></h1><p>Step-by-step problem solving across core subjects.</p></div></div>${UI.backendNotice('Education')}<div class="glass-card" style="margin-bottom:18px;"><div class="chip-row">${EDUCATION_SUBJECTS.map(s => `<button class="chip ${Temp.eduSubject === s ? 'active' : ''}" onclick="Temp.eduSubject='${s}';UI.renderAll();">${s}</button>`).join('')}</div><div class="field"><label>${escapeHTML(Temp.eduSubject)} Question</label><textarea id="eduPrompt" class="textarea" placeholder="Enter your question..."></textarea></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;"><input type="file" id="eduFileInput" accept=".txt,.md,.pdf,.csv,.json,image/*" hidden onchange="if(this.files[0]){Temp.eduFile=this.files[0];UI.renderAll();}" /><button class="btn-secondary" onclick="document.getElementById('eduFileInput').click()">${Icons.upload} Upload File</button>${Temp.eduFile ? `<span class="status-badge chrome">${escapeHTML(Temp.eduFile.name)}</span>` : ''}</div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn-primary" onclick="EduActions.solve()">${Icons.sparkles} Solve</button><button class="btn-secondary" onclick="EduActions.saveDoc()">Save Document Ref</button></div></div><div id="eduOutput"></div></div>`;
+      },
+      photo() {
+        const at = PHOTO_TOOLS.find(t => t.id === Temp.photoTool) || PHOTO_TOOLS[0];
+        return `<div class="page-inner"><div class="page-header"><div><h1><span class="chrome-text">Photo Studio</span></h1><p>Upload images, compare before &amp; after, and enhance photos.</p></div></div>${UI.backendNotice('Photo Studio')}<div class="grid-2" style="align-items:start;"><div class="glass-card"><div class="chip-row">${PHOTO_TOOLS.map(t => `<button class="chip ${Temp.photoTool === t.id ? 'active' : ''}" onclick="Temp.photoTool='${t.id}';UI.renderAll();">${t.name}</button>`).join('')}</div><p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 12px;"><strong>${at.name}:</strong> ${at.desc}</p><div class="dropzone" onclick="document.getElementById('photoFileInput').click()"><input type="file" id="photoFileInput" accept="image/*" hidden onchange="PhotoActions.load(this.files[0])" />${Icons.upload}<div style="font-weight:600;margin-top:8px;">Upload Image</div><div style="font-size:12px;color:var(--text-muted);">PNG, JPG, WebP • Max 25 MB</div></div><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;"><button class="btn-primary" onclick="PhotoActions.process()" ${!Temp.photoFile ? 'disabled' : ''}>${Icons.sparkles} Process</button><button class="btn-secondary" onclick="PhotoActions.download()" ${!Temp.photoDataUrl ? 'disabled' : ''}>${Icons.download} Download</button></div>${Temp.photoStatus ? `<div class="notice-banner ${Temp.photoStatus.kind === 'ok' ? 'success' : ''}" style="margin-top:14px;margin-bottom:0;">${Icons.alert}<div class="notice-banner-body"><strong>${escapeHTML(Temp.photoStatus.title)}</strong>${escapeHTML(Temp.photoStatus.text)}</div></div>` : ''}</div><div class="glass-card"><h3 style="margin:0 0 12px;font-family:var(--font-display);">Comparison</h3>${Temp.photoDataUrl ? `<div class="compare-stage"><div class="compare-wrapper"><img src="${Temp.photoDataUrl}" alt="Before"/><div class="compare-after-layer" id="cmpA" style="clip-path:inset(0 0 0 ${Temp.photoComparePct}%);"><img src="${Temp.photoStatus?.outputUrl || Temp.photoDataUrl}" alt="After"/></div><div class="compare-divider" id="cmpD" style="left:${Temp.photoComparePct}%;"></div><div class="compare-handle" id="cmpH" style="left:${Temp.photoComparePct}%;">${Icons.arrows}</div><span class="compare-label left">Before</span><span class="compare-label right">${Temp.photoStatus?.outputUrl ? 'After' : 'Preview'}</span><input type="range" min="0" max="100" value="${Temp.photoComparePct}" class="compare-range" oninput="PhotoActions.slide(this.value)"/></div></div>` : `<div class="compare-stage empty-state">${Icons.photo}<span>Upload an image to preview</span></div>`}</div></div></div>`;
+      },
+      video() {
+        const at = VIDEO_TOOLS.find(t => t.id === Temp.videoTool) || VIDEO_TOOLS[0];
+        return `<div class="page-inner"><div class="page-header"><div><h1><span class="chrome-text">Video Studio</span></h1><p>Inspect video metadata and enhance clips.</p></div></div>${UI.backendNotice('Video Studio')}<div class="grid-2" style="align-items:start;"><div class="glass-card"><div class="chip-row">${VIDEO_TOOLS.map(t => `<button class="chip ${Temp.videoTool === t.id ? 'active' : ''}" onclick="Temp.videoTool='${t.id}';UI.renderAll();">${t.name}</button>`).join('')}</div><p style="font-size:12.5px;color:var(--text-secondary);margin:0 0 12px;"><strong>${at.name}:</strong> ${at.desc}</p><div class="dropzone" onclick="document.getElementById('videoFileInput').click()"><input type="file" id="videoFileInput" accept="video/*" hidden onchange="VideoActions.load(this.files[0])" />${Icons.video}<div style="font-weight:600;margin-top:8px;">Select Video File</div></div><div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;"><button class="btn-primary" onclick="VideoActions.process()" ${!Temp.videoFile ? 'disabled' : ''}>${Icons.play} Submit Job</button><button class="btn-secondary" onclick="VideoActions.download()" ${!Temp.videoUrl ? 'disabled' : ''}>${Icons.download} Download</button></div>${Temp.videoStatus ? `<div class="notice-banner ${Temp.videoStatus.kind === 'ok' ? 'success' : ''}" style="margin-top:14px;margin-bottom:0;">${Icons.alert}<div class="notice-banner-body"><strong>${escapeHTML(Temp.videoStatus.title)}</strong>${escapeHTML(Temp.videoStatus.text)}</div></div>` : ''}</div><div class="glass-card"><h3 style="margin:0 0 12px;font-family:var(--font-display);">Preview &amp; Metadata</h3>${Temp.videoUrl ? `<video controls playsinline src="${Temp.videoUrl}" style="width:100%;max-height:300px;border-radius:12px;background:#000;" onloadedmetadata="VideoActions.meta(this)"></video><div class="grid-3" style="margin-top:12px;gap:8px;"><div class="glass-card" style="padding:10px;"><div style="font-size:11px;color:var(--text-muted);">Size</div><b>${formatBytes(Temp.videoFile.size)}</b></div><div class="glass-card" style="padding:10px;"><div style="font-size:11px;color:var(--text-muted);">Resolution</div><b id="vRes">${Temp.videoMeta?.res || '—'}</b></div><div class="glass-card" style="padding:10px;"><div style="font-size:11px;color:var(--text-muted);">Duration</div><b id="vDur">${Temp.videoMeta?.dur || '—'}</b></div></div>` : `<div class="compare-stage empty-state">${Icons.video}<span>Upload a video to preview</span></div>`}</div></div></div>`;
+      },
+      code() {
+        const l = CODE_LANGUAGES.find(x => x.id === Temp.codeLang) || CODE_LANGUAGES[0];
+        const lines = Array.from({ length: Math.max(1, (Temp.codeBuffer || '').split('\n').length) }, (_, i) => i + 1).join('\n');
+        return `<div class="page-inner"><div class="page-header"><div><h1><span class="chrome-text">Coding Assistant</span></h1><p>Write, debug, explain, and preview code across 9 languages.</p></div></div>${UI.backendNotice('Coding Assistant')}<div class="glass-card" style="margin-bottom:16px;"><div class="chip-row" style="margin-bottom:10px;">${CODE_LANGUAGES.map(x => `<button class="chip ${Temp.codeLang === x.id ? 'active' : ''}" onclick="Temp.codeLang='${x.id}';Temp.showHtmlPreview=false;UI.renderAll();">${x.label}</button>`).join('')}</div><div class="chip-row">${CODE_MODES.map(m => `<button class="chip ${Temp.codeMode === m ? 'active' : ''}" onclick="Temp.codeMode='${m}';UI.renderAll();">${m}</button>`).join('')}</div><div style="display:flex;gap:10px;flex-wrap:wrap;"><input class="input" style="flex:1;min-width:220px;" placeholder="Describe task for ${l.label}..." value="${escapeHTML(Temp.codePrompt)}" oninput="Temp.codePrompt=this.value" /><button class="btn-primary" onclick="CodeActions.run()">${Icons.sparkles} ${Temp.codeMode}</button></div></div><div class="editor-shell"><div class="editor-bar"><div style="display:flex;align-items:center;gap:10px;"><div class="editor-dots"><span></span><span></span><span></span></div><span style="font-family:var(--font-mono);font-size:12px;">file.${l.ext}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;">${Temp.codeLang === 'html' ? `<button class="btn-secondary" style="padding:5px 10px;font-size:12px;min-height:30px;" onclick="Temp.showHtmlPreview=!Temp.showHtmlPreview;UI.renderAll();">${Temp.showHtmlPreview ? 'Hide' : 'Preview'}</button>` : ''}<button class="btn-secondary" style="padding:5px 10px;font-size:12px;min-height:30px;" onclick="Temp.codeBuffer='';UI.renderAll();">Clear</button><button class="btn-secondary" style="padding:5px 10px;font-size:12px;min-height:30px;" onclick="UI.copyText(Temp.codeBuffer)">${Icons.copy} Copy</button><button class="btn-secondary" style="padding:5px 10px;font-size:12px;min-height:30px;" onclick="downloadTextFile('code.${l.ext}',Temp.codeBuffer)">${Icons.download} Save</button></div></div><div class="editor-body"><pre id="editorLines" class="editor-lines">${lines}</pre><textarea class="editor-textarea" spellcheck="false" placeholder="// Write or paste code here..." oninput="CodeActions.update(this.value)">${escapeHTML(Temp.codeBuffer)}</textarea></div></div>${Temp.showHtmlPreview && Temp.codeLang === 'html' ? `<div class="glass-card" style="margin-top:16px;padding:12px;"><iframe title="Preview" sandbox="allow-scripts" srcdoc="${escapeHTML(Temp.codeBuffer)}" style="width:100%;height:260px;border:1px solid var(--border);border-radius:10px;background:#fff;"></iframe></div>` : ''}<div id="codeOutputBox" style="margin-top:16px;"></div></div>`;
+      },
+      creative() {
+        const at = CREATIVE_TOOLS.find(t => t.id === Temp.creativeTool) || CREATIVE_TOOLS[0];
+        return `<div class="page-inner"><div class="page-header"><div><h1><span class="chrome-text">Creative Tools</span></h1><p>12 writing, visual, document, and productivity tools.</p></div></div>${UI.backendNotice('Creative Tools')}<div class="grid-3" style="margin-bottom:20px;">${CREATIVE_TOOLS.map(t => `<div class="glass-card interactive" style="padding:14px;${Temp.creativeTool === t.id ? 'border-color:#fff;background:rgba(255,255,255,0.065);' : ''}" onclick="Temp.creativeTool='${t.id}';UI.renderAll();"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong>${t.name}</strong><span class="status-badge" style="font-size:10px;">${t.cat}</span></div><div style="font-size:12px;color:var(--text-secondary);">${t.desc}</div></div>`).join('')}</div><div class="glass-card"><h3 style="margin:0 0 6px;font-family:var(--font-display);">${at.name}</h3>${at.acceptsFile ? `<div style="display:flex;gap:10px;align-items:center;margin-bottom:12px;"><input type="file" id="crFile" accept="${at.accept || '*'}" hidden onchange="if(this.files[0]){Temp.creativeFile=this.files[0];UI.renderAll();}" /><button class="btn-secondary" onclick="document.getElementById('crFile').click()">${Icons.upload} Upload</button>${Temp.creativeFile ? `<span class="status-badge chrome">${escapeHTML(Temp.creativeFile.name)}</span>` : ''}</div>` : ''}<div class="field"><textarea class="textarea" style="min-height:120px;" placeholder="${at.placeholder}" oninput="Temp.creativeTextContent=this.value">${escapeHTML(Temp.creativeTextContent)}</textarea></div><div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn-primary" onclick="CreativeActions.run()">${Icons.sparkles} Run</button><button class="btn-secondary" onclick="CreativeActions.stats()">${Icons.file} Text Stats</button>${at.id === 'resume' ? `<button class="btn-secondary" onclick="CreativeActions.exportResume()">${Icons.download} Export HTML</button>` : ''}</div><div id="creativeOutput" style="margin-top:16px;"></div></div></div>`;
+      },
+      agents() {
+        const list = Store.state.customAgents;
+        return `<div class="page-inner"><div class="page-header"><div><h1><span class="chrome-text">AI Agents</span></h1><p>Create custom assistants with dedicated instructions.</p></div><button class="btn-primary" onclick="AgentActions.openModal()">${Icons.plus} Create Agent</button></div>${!list.length ? `<div class="glass-card empty-state">${Icons.agents}<strong>No agents created yet</strong><button class="btn-primary" onclick="AgentActions.openModal()">${Icons.plus} Create First Agent</button></div>` : `<div class="grid-3">${list.map(a => `<div class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;"><div><h3 style="margin:0 0 6px;font-family:var(--font-display);">${escapeHTML(a.name)}</h3><p style="font-size:13px;color:var(--text-secondary);margin:0 0 12px;">${escapeHTML(a.role || '')}</p></div><div style="display:flex;gap:8px;"><button class="btn-primary" style="flex:1;" onclick="AgentActions.launch('${a.id}')">Launch</button><button class="btn-secondary btn-danger" onclick="AgentActions.remove('${a.id}')">${Icons.trash}</button></div></div>`).join('')}</div>`}</div>`;
+      },
+      history() {
+        const q = (Temp.historyQuery || '').toLowerCase();
+        const filtered = [...Store.state.conversations].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).filter(c => (c.title || '').toLowerCase().includes(q));
+        return `<div class="page-inner"><div class="page-header"><div><h1><span class="chrome-text">History &amp; Memory</span></h1><p>Manage saved chats, memory items, and document references.</p></div></div><div class="tabs"><button class="tab-btn ${Temp.historyTab === 'chats' ? 'active' : ''}" onclick="Temp.historyTab='chats';UI.renderAll();">Chats (${Store.state.conversations.length})</button><button class="tab-btn ${Temp.historyTab === 'memory' ? 'active' : ''}" onclick="Temp.historyTab='memory';UI.renderAll();">Memory (${Store.state.memories.length})</button><button class="tab-btn ${Temp.historyTab === 'docs' ? 'active' : ''}" onclick="Temp.historyTab='docs';UI.renderAll();">Documents (${Store.state.knowledgeDocs.length})</button></div>${Temp.historyTab === 'chats' ? `<div class="glass-card"><div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;"><input class="input" style="flex:1;min-width:200px;" placeholder="Search chats..." value="${escapeHTML(Temp.historyQuery)}" oninput="Temp.historyQuery=this.value;UI.renderAll();" /><button class="btn-primary" onclick="ChatActions.newChat(true)">${Icons.plus} New Chat</button></div>${!filtered.length ? `<div class="empty-state">${Icons.history}<span>No conversations yet.</span></div>` : filtered.map(c => `<div class="row-card"><div style="cursor:pointer;flex:1;" onclick="ChatActions.open('${c.id}')"><strong>${escapeHTML(c.title)}</strong><div style="font-size:12px;color:var(--text-muted);">${(c.messages || []).length} messages • ${timeAgo(c.updatedAt)}</div></div><div style="display:flex;gap:6px;"><button class="btn-secondary" style="padding:6px 10px;min-height:32px;" onclick="HistoryActions.exportChat('${c.id}')">${Icons.download}</button><button class="btn-secondary btn-danger" style="padding:6px 10px;min-height:32px;" onclick="ChatActions.del('${c.id}')">${Icons.trash}</button></div></div>`).join('')}</div>` : Temp.historyTab === 'memory' ? `<div class="glass-card"><div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;"><input id="newMemIn" class="input" style="flex:1;min-width:200px;" placeholder="Add preference..." /><button class="btn-primary" onclick="HistoryActions.addMem()">${Icons.plus} Save</button></div>${!Store.state.memories.length ? `<div class="empty-state"><span>No memories saved.</span></div>` : Store.state.memories.map(m => `<div class="row-card"><span>${escapeHTML(m.text)}</span><button class="btn-ghost" style="color:var(--danger);" onclick="HistoryActions.rmMem('${m.id}')">${Icons.trash}</button></div>`).join('')}</div>` : `<div class="glass-card">${!Store.state.knowledgeDocs.length ? `<div class="empty-state">${Icons.file}<span>No document references saved.</span></div>` : Store.state.knowledgeDocs.map(d => `<div class="row-card"><div><strong>${escapeHTML(d.name)}</strong><div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(d.subject)} • ${formatBytes(d.size)}</div></div></div>`).join('')}</div>`}</div>`;
+      },
+      settings() {
+        const s = Store.state.settings;
+        return `<div class="page-inner"><div class="page-header"><div><h1><span class="chrome-text">Settings</span></h1><p>Customize appearance, language, voice, and offline rules.</p></div></div><div class="tabs"><button class="tab-btn ${Temp.settingsTab === 'appearance' ? 'active' : ''}" onclick="Temp.settingsTab='appearance';UI.renderAll();">Appearance</button><button class="tab-btn ${Temp.settingsTab === 'prefs' ? 'active' : ''}" onclick="Temp.settingsTab='prefs';UI.renderAll();">Preferences</button><button class="tab-btn ${Temp.settingsTab === 'data' ? 'active' : ''}" onclick="Temp.settingsTab='data';UI.renderAll();">Data</button></div>${Temp.settingsTab === 'appearance' ? `<div class="glass-card" style="max-width:560px;"><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;"><div style="width:74px;height:74px;border-radius:18px;overflow:hidden;border:1px solid var(--border-strong);">${renderLogo('ap')}</div><div style="flex:1;min-width:180px;"><p style="margin:0 0 10px;font-size:13px;color:var(--text-secondary);">Monochrome obsidian emblem.</p><input type="file" id="logoUp" accept="image/*" hidden onchange="SettingsActions.uploadLogo(this.files[0])" /><button class="btn-secondary" onclick="document.getElementById('logoUp').click()">${Icons.upload} Upload Logo</button>${Store.state.brandLogoDataUrl ? `<button class="btn-secondary" style="margin-left:8px;" onclick="Store.state.brandLogoDataUrl='';Store.save();UI.renderAll();">Reset</button>` : ''}</div></div></div>` : Temp.settingsTab === 'prefs' ? `<div class="glass-card" style="max-width:640px;"><div class="field"><label>Language</label><select class="select" onchange="AppActions.setLang(this.value)">${LANGUAGES.map(l => `<option value="${l.code}" ${Store.state.language === l.code ? 'selected' : ''}>${l.name}</option>`).join('')}</select></div><div class="switch-row"><span><strong>Streaming Replies</strong></span><label class="switch"><input type="checkbox" ${s.streamingEnabled ? 'checked' : ''} onchange="Store.state.settings.streamingEnabled=this.checked;Store.save();"/><span class="slider"></span></label></div><div class="switch-row"><span><strong>Personal Memory</strong></span><label class="switch"><input type="checkbox" ${s.memoryEnabled ? 'checked' : ''} onchange="Store.state.settings.memoryEnabled=this.checked;Store.save();"/><span class="slider"></span></label></div><div class="switch-row"><span><strong>Auto Speak Replies</strong></span><label class="switch"><input type="checkbox" ${s.autoSpeak ? 'checked' : ''} onchange="Store.state.settings.autoSpeak=this.checked;Store.save();"/><span class="slider"></span></label></div><div class="switch-row"><span><strong>Offline Command Intercept</strong></span><label class="switch"><input type="checkbox" ${s.offlineFallback ? 'checked' : ''} onchange="Store.state.settings.offlineFallback=this.checked;Store.save();"/><span class="slider"></span></label></div></div>` : `<div class="glass-card" style="max-width:640px;"><div style="display:flex;gap:10px;flex-wrap:wrap;"><button class="btn-secondary" onclick="SettingsActions.exportUserData()">${Icons.download} Export My Data</button><button class="btn-secondary btn-danger" onclick="SettingsActions.reset()">${Icons.trash} Clear Local Data</button></div></div>`}</div>`;
+      },
+      profile() {
+        const u = Temp.authUser, p = Temp.authProfile;
+        return `<div class="page-inner"><div class="page-header"><div><h1><span class="chrome-text">Account &amp; Profile</span></h1><p>Sign in to sync your chats and preferences across devices.</p></div></div>${u ? `<div class="glass-card" style="max-width:560px;"><div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;"><div class="avatar" style="width:54px;height:54px;font-size:18px;border-radius:16px;">${escapeHTML((p?.name || u.email || 'U').slice(0,2).toUpperCase())}</div><div><h2 style="margin:0;font-family:var(--font-display);">${escapeHTML(p?.name || u.displayName || 'User')}</h2><div style="color:var(--text-secondary);font-size:13px;">${escapeHTML(u.email || '')}</div></div></div><div class="grid-3" style="margin-bottom:18px;gap:10px;"><div class="glass-card" style="padding:12px;"><div style="font-size:11px;color:var(--text-muted);">Messages</div><div class="stat-value" style="font-size:20px;">${Store.state.usage.messagesSent}</div></div><div class="glass-card" style="padding:12px;"><div style="font-size:11px;color:var(--text-muted);">Searches</div><div class="stat-value" style="font-size:20px;">${Store.state.usage.searches}</div></div><div class="glass-card" style="padding:12px;"><div style="font-size:11px;color:var(--text-muted);">Studio Jobs</div><div class="stat-value" style="font-size:20px;">${Store.state.usage.studioJobs}</div></div></div><button class="btn-secondary btn-danger" onclick="AuthActions.logout()">Sign Out</button></div>` : `<div class="glass-card" style="max-width:440px;"><div style="display:flex;justify-content:center;margin-bottom:16px;"><div style="width:60px;height:60px;border-radius:16px;overflow:hidden;">${renderLogo('au')}</div></div>${!FB.ready ? `<div class="notice-banner info">${Icons.alert}<div class="notice-banner-body"><strong>${Temp.lastAuthNotice ? 'Connection issue' : 'Connecting...'}</strong>${escapeHTML(Temp.lastAuthNotice || 'Initializing account services...')}</div></div>` : ''}<div class="tabs" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);"><button class="tab-btn ${Temp.authTab === 'login' ? 'active' : ''}" onclick="Temp.authTab='login';UI.renderAll();">Sign In</button><button class="tab-btn ${Temp.authTab === 'signup' ? 'active' : ''}" onclick="Temp.authTab='signup';UI.renderAll();">Sign Up</button><button class="tab-btn ${Temp.authTab === 'forgot' ? 'active' : ''}" onclick="Temp.authTab='forgot';UI.renderAll();">Reset</button></div>${Temp.authTab === 'signup' ? `<div class="field"><label>Full Name</label><input id="authName" class="input" placeholder="Enter your name" /></div>` : ''}<div class="field"><label>Email</label><input id="authEmail" type="email" class="input" placeholder="Enter email" /></div>${Temp.authTab !== 'forgot' ? `<div class="field"><label>Password</label><input id="authPass" type="password" class="input" placeholder="Enter password" /></div>` : ''}<button class="btn-primary" style="width:100%;margin-bottom:10px;" ${!FB.ready ? 'disabled' : ''} onclick="AuthActions.submit('${Temp.authTab}')">${Temp.authTab === 'login' ? 'Sign In' : Temp.authTab === 'signup' ? 'Create Account' : 'Send Reset Email'}</button>${Temp.authTab !== 'forgot' ? `<button class="btn-secondary" style="width:100%;" ${!FB.ready ? 'disabled' : ''} onclick="AuthActions.google()">${Icons.globe} Continue with Google</button>` : ''}</div>`}</div>`;
+      }
+    };
+
+    const SearchActions = {
+      async run() {
+        const q = (document.getElementById('searchQueryInput')?.value || '').trim(); if (!q) return;
+        Temp.searchQuery = q; Store.state.usage.searches++; Store.save();
+        const box = document.getElementById('searchResultsBox'); box.innerHTML = `<div class="glass-card empty-state"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+        try { const r = await API.postJSON('search', { query: q, mode: Temp.searchMode, language: Store.state.language }); Temp.searchResult = r.configured ? r.data : { uncfg: true, msg: r.message }; }
+        catch (e) { Temp.searchResult = { err: e.message }; }
+        box.innerHTML = this.renderResult(Temp.searchResult);
+      },
+      renderResult(d) {
+        if (d.uncfg) return `<div class="notice-banner info">${Icons.alert}<div class="notice-banner-body"><strong>Service Updating</strong>${escapeHTML(d.msg)}</div></div>`;
+        if (d.err) return `<div class="notice-banner error">${Icons.alert}<div class="notice-banner-body"><strong>Error</strong>${escapeHTML(d.err)}</div></div>`;
+        const src = Array.isArray(d.sources) ? d.sources : [];
+        return `<div class="glass-card">${Markdown.render(d.answer || d.summary || d.reply || '')}${src.length ? `<hr style="border:none;border-top:1px solid var(--border);margin:14px 0;"/>${src.map(s => { const h = safeUrl(s.url); return h ? `<a href="${h}" target="_blank" rel="noopener noreferrer" style="display:block;padding:8px 12px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;"><strong>${escapeHTML(s.title || h)}</strong><div style="font-size:11.5px;color:var(--text-muted);">${escapeHTML(h)}</div></a>` : ''; }).join('')}` : ''}</div>`;
+      }
+    };
+    const EduActions = {
+      saveDoc() { if (!Temp.eduFile) { UI.toast('Upload a file first.', 'warn'); return; } Store.state.knowledgeDocs.unshift({ id: uid('doc'), name: Temp.eduFile.name, size: Temp.eduFile.size, subject: Temp.eduSubject, ts: Date.now() }); Store.save(); UI.toast('Saved.', 'ok'); },
+      async solve() {
+        const p = (document.getElementById('eduPrompt')?.value || '').trim(), out = document.getElementById('eduOutput');
+        if (!p && !Temp.eduFile) { UI.toast('Enter a question.', 'warn'); return; }
+        out.innerHTML = `<div class="glass-card empty-state"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+        try {
+          const fd = new FormData(); fd.append('subject', Temp.eduSubject); fd.append('prompt', p); fd.append('language', Store.state.language); if (Temp.eduFile) fd.append('file', Temp.eduFile);
+          const r = await API.postForm('education', fd);
+          out.innerHTML = r.configured ? `<div class="glass-card">${Markdown.render(r.data?.explanation || r.data?.reply || '')}</div>` : `<div class="notice-banner info">${Icons.alert}<div class="notice-banner-body"><strong>Service Updating</strong>${escapeHTML(r.message)}</div></div>`;
+        } catch (e) { out.innerHTML = `<div class="notice-banner error">${Icons.alert}<div class="notice-banner-body"><strong>Error</strong>${escapeHTML(e.message)}</div></div>`; }
+      }
+    };
+    const PhotoActions = {
+      load(f) { if (!f || !f.type.startsWith('image/') || f.size > MAX_FILE_BYTES) { UI.toast('Select a valid image (max 25 MB).', 'err'); return; } const r = new FileReader(); r.onload = (e) => { Temp.photoFile = f; Temp.photoDataUrl = e.target.result; Temp.photoStatus = null; UI.renderAll(); }; r.readAsDataURL(f); },
+      slide(v) { Temp.photoComparePct = +v; const a = document.getElementById('cmpA'), d = document.getElementById('cmpD'), h = document.getElementById('cmpH'); if (a) a.style.clipPath = `inset(0 0 0 ${v}%)`; if (d) d.style.left = `${v}%`; if (h) h.style.left = `${v}%`; },
+      async process() {
+        if (!Temp.photoFile) return; Store.state.usage.studioJobs++; Store.save();
+        try { const fd = new FormData(); fd.append('tool', Temp.photoTool); fd.append('image', Temp.photoFile); const r = await API.postForm('photo', fd); Temp.photoStatus = r.configured ? { kind: 'ok', title: 'Done', text: 'Processed.', outputUrl: r.data?.outputUrl || '' } : { kind: 'warn', title: 'Service Updating', text: r.message }; }
+        catch (e) { Temp.photoStatus = { kind: 'warn', title: 'Error', text: e.message }; }
+        UI.renderAll();
+      },
+      download() { const u = Temp.photoStatus?.outputUrl || Temp.photoDataUrl; if (!u) return; const a = document.createElement('a'); a.href = u; a.download = `vouhs-photo-${Temp.photoTool}.png`; a.click(); }
+    };
+    const VideoActions = {
+      load(f) { if (!f || !f.type.startsWith('video/') || f.size > MAX_FILE_BYTES) { UI.toast('Select a valid video (max 25 MB).', 'err'); return; } if (Temp.videoUrl) URL.revokeObjectURL(Temp.videoUrl); Temp.videoFile = f; Temp.videoUrl = URL.createObjectURL(f); Temp.videoMeta = null; Temp.videoStatus = null; UI.renderAll(); },
+      meta(v) { Temp.videoMeta = { res: `${v.videoWidth}×${v.videoHeight}`, dur: `${v.duration.toFixed(1)}s` }; const r = document.getElementById('vRes'), d = document.getElementById('vDur'); if (r) r.textContent = Temp.videoMeta.res; if (d) d.textContent = Temp.videoMeta.dur; },
+      async process() {
+        if (!Temp.videoFile) return; Store.state.usage.studioJobs++; Store.save();
+        try { const fd = new FormData(); fd.append('tool', Temp.videoTool); fd.append('video', Temp.videoFile); const r = await API.postForm('video', fd); Temp.videoStatus = r.configured ? { kind: 'ok', title: 'Submitted', text: r.data?.status || 'Ready.', outputUrl: r.data?.outputUrl || '' } : { kind: 'warn', title: 'Service Updating', text: r.message }; }
+        catch (e) { Temp.videoStatus = { kind: 'warn', title: 'Error', text: e.message }; }
+        UI.renderAll();
+      },
+      download() { const u = Temp.videoStatus?.outputUrl || Temp.videoUrl; if (!u) return; const a = document.createElement('a'); a.href = u; a.download = Temp.videoFile?.name || 'video.mp4'; a.click(); }
+    };
+    const CodeActions = {
+      update(v) { Temp.codeBuffer = v; const l = document.getElementById('editorLines'); if (l) l.textContent = Array.from({ length: Math.max(1, v.split('\n').length) }, (_, i) => i + 1).join('\n'); },
+      async run() {
+        const out = document.getElementById('codeOutputBox'); out.innerHTML = `<div class="glass-card empty-state"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+        try { const r = await API.postJSON('code', { language: Temp.codeLang, mode: Temp.codeMode, prompt: Temp.codePrompt, code: Temp.codeBuffer }); if (!r.configured) out.innerHTML = `<div class="notice-banner info">${Icons.alert}<div class="notice-banner-body"><strong>Service Updating</strong>${escapeHTML(r.message)}</div></div>`; else { if (r.data?.code) { Temp.codeBuffer = r.data.code; UI.renderAll(); } document.getElementById('codeOutputBox').innerHTML = `<div class="glass-card">${Markdown.render(r.data?.explanation || r.data?.reply || '')}</div>`; } }
+        catch (e) { out.innerHTML = `<div class="notice-banner error">${Icons.alert}<div class="notice-banner-body"><strong>Error</strong>${escapeHTML(e.message)}</div></div>`; }
+      }
+    };
+    const CreativeActions = {
+      stats() {
+        const t = Temp.creativeTextContent.trim(); if (!t) { UI.toast('Enter text first.', 'warn'); return; }
+        const w = t.split(/\s+/).filter(Boolean).length, s = t.split(/[.!?]+/).filter(Boolean).length;
+        document.getElementById('creativeOutput').innerHTML = `<div class="grid-3"><div class="glass-card" style="padding:12px;"><div style="font-size:11px;color:var(--text-muted);">Words</div><div class="stat-value">${w}</div></div><div class="glass-card" style="padding:12px;"><div style="font-size:11px;color:var(--text-muted);">Sentences</div><div class="stat-value">${s}</div></div><div class="glass-card" style="padding:12px;"><div style="font-size:11px;color:var(--text-muted);">Read Time</div><div class="stat-value">${Math.max(1, Math.ceil(w / 200))} min</div></div></div>`;
+      },
+      exportResume() { const t = Temp.creativeTextContent.trim(); if (!t) { UI.toast('Enter content first.', 'warn'); return; } downloadTextFile('resume.html', `<!DOCTYPE html><html><body style="font-family:Arial;max-width:740px;margin:40px auto;white-space:pre-wrap;">${escapeHTML(t)}</body></html>`, 'text/html'); },
+      async run() {
+        const out = document.getElementById('creativeOutput'); out.innerHTML = `<div class="glass-card empty-state"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+        try { const fd = new FormData(); fd.append('tool', Temp.creativeTool); fd.append('prompt', Temp.creativeTextContent); if (Temp.creativeFile) fd.append('file', Temp.creativeFile); const r = await API.postForm('creative', fd); out.innerHTML = r.configured ? `<div class="glass-card">${Markdown.render(r.data?.result || r.data?.reply || '')}</div>` : `<div class="notice-banner info">${Icons.alert}<div class="notice-banner-body"><strong>Service Updating</strong>${escapeHTML(r.message)}</div></div>`; }
+        catch (e) { out.innerHTML = `<div class="notice-banner error">${Icons.alert}<div class="notice-banner-body"><strong>Error</strong>${escapeHTML(e.message)}</div></div>`; }
+      }
+    };
+    const AgentActions = {
+      launch(id) { Store.state.activeAgentId = id; Store.save(); ChatActions.newChat(true); },
+      openModal() { UI.openModal('Create Agent', `<div class="field"><label>Name</label><input id="agN" class="input" placeholder="Agent name"/></div><div class="field"><label>Role</label><input id="agR" class="input" placeholder="Short role"/></div><div class="field"><label>Instructions</label><textarea id="agI" class="textarea" placeholder="System instructions..."></textarea></div><button class="btn-primary" style="width:100%;" onclick="AgentActions.save()">Save Agent</button>`); },
+      save() { const n = (document.getElementById('agN')?.value || '').trim(); if (!n) { UI.toast('Name required.', 'warn'); return; } Store.state.customAgents.push({ id: uid('ag'), name: n, role: (document.getElementById('agR')?.value || '').trim(), instructions: (document.getElementById('agI')?.value || '').trim() }); Store.save(); UI.closeModal(); UI.renderAll(); },
+      remove(id) { Store.state.customAgents = Store.state.customAgents.filter(a => a.id !== id); if (Store.state.activeAgentId === id) Store.state.activeAgentId = null; Store.save(); UI.renderAll(); }
+    };
+    const HistoryActions = {
+      exportChat(id) { const c = Store.state.conversations.find(x => x.id === id); if (!c) return; downloadTextFile(`${(c.title || 'chat').replace(/[^a-z0-9-_]+/gi, '_')}.md`, `# ${c.title}\n\n` + (c.messages || []).map(m => `**${m.role.toUpperCase()}**:\n${m.content}\n`).join('\n---\n\n'), 'text/markdown'); },
+      async addMem() { const t = (document.getElementById('newMemIn')?.value || '').trim(); if (!t) return; const m = { id: uid('mem'), text: t, ts: Date.now() }; Store.state.memories.unshift(m); Store.save(); await FB.saveMemory(m); UI.renderAll(); },
+      async rmMem(id) { Store.state.memories = Store.state.memories.filter(m => m.id !== id); Store.save(); await FB.deleteMemory(id); UI.renderAll(); }
+    };
+    const SettingsActions = {
+      uploadLogo(f) { if (!f || !f.type.startsWith('image/')) return; const r = new FileReader(); r.onload = (e) => { Store.state.brandLogoDataUrl = e.target.result; Store.save(); UI.renderAll(); }; r.readAsDataURL(f); },
+      exportUserData() { downloadTextFile('vouhs-backup.json', JSON.stringify(Store.state, null, 2), 'application/json'); },
+      reset() { if (!confirm('Clear all local data?')) return; localStorage.removeItem(STORAGE_KEY); Store.state = defaultState(); UI.toast('Cleared.', 'ok'); Router.go('home'); }
+    };
+    const AuthActions = {
+      async submit(mode) {
+        if (!FB.ready) return;
+        const email = (document.getElementById('authEmail')?.value || '').trim(), name = (document.getElementById('authName')?.value || '').trim(), pass = document.getElementById('authPass')?.value || '';
+        if (!email || !email.includes('@')) { UI.toast('Enter valid email.', 'err'); return; }
+        const { authMod } = FB.mods;
+        try {
+          if (mode === 'forgot') { await authMod.sendPasswordResetEmail(FB.auth, email); UI.toast('Reset email sent.', 'ok'); return; }
+          if (pass.length < 6) { UI.toast('Password min 6 chars.', 'err'); return; }
+          if (mode === 'signup') { const cred = await authMod.createUserWithEmailAndPassword(FB.auth, email, pass); if (name) await authMod.updateProfile(cred.user, { displayName: name }); UI.toast('Account created!', 'ok'); }
+          else { await authMod.signInWithEmailAndPassword(FB.auth, email, pass); UI.toast('Signed in!', 'ok'); }
+        } catch (err) { UI.toast(err.message, 'err'); }
+      },
+      async google() { if (FB.ready) try { await FB.mods.authMod.signInWithPopup(FB.auth, new FB.mods.authMod.GoogleAuthProvider()); UI.toast('Signed in!', 'ok'); } catch (err) { UI.toast(err.message, 'err'); } },
+      async logout() { if (FB.ready) await FB.mods.authMod.signOut(FB.auth).catch(() => {}); Temp.authUser = null; Temp.authProfile = null; UI.toast('Signed out.', 'ok'); UI.renderAll(); }
+    };
+
+    // Reminder background timer (checks every 30s)
+    let lastCheckedMinute = '';
+    setInterval(() => {
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      if (hhmm === lastCheckedMinute) return;
+      lastCheckedMinute = hhmm;
+      Store.state.reminders.forEach(r => {
+        if (!r.done && r.time === hhmm) {
+          UI.toast(`Reminder: ${r.title}`, 'ok');
+          Voice.speak(`Reminder: ${r.title}`);
+          if (r.repeat === 'once') { r.done = true; Store.save(); }
+        }
+      });
+    }, 20000);
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      Store.load();
+      document.getElementById('chatFileInput')?.addEventListener('change', e => { ChatActions.onFiles(e.target.files, 'file'); e.target.value = ''; });
+      document.getElementById('chatImageInput')?.addEventListener('change', e => { ChatActions.onFiles(e.target.files, 'image'); e.target.value = ''; });
+      document.getElementById('chatVideoInput')?.addEventListener('change', e => { ChatActions.onFiles(e.target.files, 'video'); e.target.value = ''; });
+      document.addEventListener('click', e => { const m = document.getElementById('attachMenu'); if (m?.classList.contains('open') && !e.target.closest('.composer-tools-left')) m.classList.remove('open'); });
+      UI.renderAll();
+      await FB.init();
+    });
+  </script>
+</body>
+</html>
+```
+
+---
+
+## অংশ ২: Android Native Host App (Kotlin Starter Project)
+
+আপনার `index.html` ফাইলটি Android Studio প্রজেক্টের `app/src/main/assets/index.html`-এ রাখুন। নিচে প্রয়োজনীয় ৫টি ফাইল দেওয়া হলো (প্যাকেজ: `com.vouhs.assistant`)।
+
+### ২.১ `AndroidManifest.xml`
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+    <queries>
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.whatsapp" />
+        <intent><action android:name="android.intent.action.VIEW" /></intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:label="VOUHS"
+        android:theme="@style/Theme.Material3.Dark.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".VouhsVoiceService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <service
+            android:name=".VouhsNotificationListener"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".VouhsAccessibilityService"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/vouhs_accessibility_config" />
+        </service>
+    </application>
+</manifest>
+```
+
+### ২.২ `res/xml/vouhs_accessibility_config.xml`
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canPerformGestures="true"
+    android:notificationTimeout="100" />
+```
+
+### ২.৩ `MainActivity.kt` (WebView + `VOUHSNative` Bridge + Biometric + Controls)
+```kotlin
+package com.vouhs.assistant
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.*
+import android.hardware.camera2.CameraManager
+import android.media.AudioManager
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.Uri
+import android.net.wifi.WifiManager
+import android.os.*
+import android.provider.AlarmClock
+import android.provider.MediaStore
+import android.provider.Settings
+import android.webkit.*
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.biometric.BiometricPrompt
+import androidx.core.content.ContextCompat
+import org.json.JSONObject
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var webView: WebView
+
+    private val voiceReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val text = intent?.getStringExtra("voice_text") ?: return
+            val safe = JSONObject.quote(text)
+            webView.post { webView.evaluateJavascript("window.AssistantEngine?.onVoiceCommand($safe);", null) }
+        }
+    }
+
+    private val notifReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val sender = JSONObject.quote(intent?.getStringExtra("sender") ?: "")
+            val body = JSONObject.quote(intent?.getStringExtra("body") ?: "")
+            val pkg = JSONObject.quote(intent?.getStringExtra("pkg") ?: "")
+            webView.post { webView.evaluateJavascript("window.AssistantEngine?.onIncomingNotification($sender,$body,$pkg);", null) }
+        }
+    }
+
+    private val permLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+        if (grants[Manifest.permission.RECORD_AUDIO] == true) {
+            ContextCompat.startForegroundService(this, Intent(this, VouhsVoiceService::class.java))
+        }
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        webView = WebView(this)
+        setContentView(webView)
+
+        webView.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            mediaPlaybackRequiresUserGesture = false
+            allowFileAccess = true
+        }
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onPermissionRequest(request: PermissionRequest) {
+                request.grant(request.resources)
+            }
+        }
+        webView.addJavascriptInterface(VouhsNativeBridge(), "VOUHSNative")
+        webView.loadUrl("file:///android_asset/index.html")
+
+        val perms = mutableListOf(
+            Manifest.permission.RECORD_AUDIO,
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.CAMERA
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            perms.add(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        permLauncher.launch(perms.toTypedArray())
+
+        ContextCompat.registerReceiver(this, voiceReceiver, IntentFilter("com.vouhs.VOICE_COMMAND"), ContextCompat.RECEIVER_NOT_EXPORTED)
+        ContextCompat.registerReceiver(this, notifReceiver, IntentFilter("com.vouhs.NEW_NOTIFICATION"), ContextCompat.RECEIVER_NOT_EXPORTED)
+    }
+
+    override fun onDestroy() {
+        unregisterReceiver(voiceReceiver)
+        unregisterReceiver(notifReceiver)
+        super.onDestroy()
+    }
+
+    inner class VouhsNativeBridge {
+
+        @JavascriptInterface
+        fun getDeviceStatus(): String {
+            val bm = getSystemService(BATTERY_SERVICE) as BatteryManager
+            val battery = bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+            val cm = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
+            val caps = cm.getNetworkCapabilities(cm.activeNetwork)
+            val wifiConnected = caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+            val wm = applicationContext.getSystemService(WIFI_SERVICE) as WifiManager
+            @Suppress("DEPRECATION")
+            val ssid = if (wifiConnected) wm.connectionInfo?.ssid?.replace("\"", "") ?: "Connected" else "Not on Wi-Fi"
+
+            return JSONObject().apply {
+                put("battery", "$battery%")
+                put("wifiConnected", wifiConnected)
+                put("wifiSsid", ssid)
+            }.toString()
+        }
+
+        @JavascriptInterface
+        fun authenticate(reqId: String, reason: String) {
+            runOnUiThread {
+                val executor = ContextCompat.getMainExecutor(this@MainActivity)
+                val prompt = BiometricPrompt(this@MainActivity, executor, object : BiometricPrompt.AuthenticationCallback() {
+                    override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                        webView.evaluateJavascript("window.AssistantEngine?.onNativeAuthResult(${JSONObject.quote(reqId)}, true);", null)
+                    }
+                    override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                        webView.evaluateJavascript("window.AssistantEngine?.onNativeAuthResult(${JSONObject.quote(reqId)}, false);", null)
+                    }
+                })
+                val info = BiometricPrompt.PromptInfo.Builder()
+                    .setTitle("VOUHS Security")
+                    .setSubtitle(reason)
+                    .setNegativeButtonText("Cancel")
+                    .build()
+                prompt.authenticate(info)
+            }
+        }
+
+        @JavascriptInterface
+        fun executeAction(actionJson: String): String {
+            return try {
+                val obj = JSONObject(actionJson)
+                when (val type = obj.optString("type")) {
+                    "OPEN_APP" -> {
+                        val pkg = obj.optString("target")
+                        val launch = packageManager.getLaunchIntentForPackage(pkg)
+                        if (launch != null) { startActivity(launch); ok("Opened app") }
+                        else err("App not installed: $pkg")
+                    }
+                    "OPEN_APP_SEARCH" -> {
+                        val query = Uri.encode(obj.optString("query"))
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/results?search_query=$query")))
+                        ok("Opened YouTube search")
+                    }
+                    "OPEN_CAMERA" -> {
+                        startActivity(Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))
+                        ok("Camera opened")
+                    }
+                    "TOGGLE_FLASHLIGHT" -> {
+                        val cm = getSystemService(CAMERA_SERVICE) as CameraManager
+                        cm.setTorchMode(cm.cameraIdList[0], obj.optBoolean("value", true))
+                        ok("Flashlight updated")
+                    }
+                    "SET_VOLUME" -> {
+                        val am = getSystemService(AUDIO_SERVICE) as AudioManager
+                        val dir = if (obj.optInt("delta", 1) >= 0) AudioManager.ADJUST_RAISE else AudioManager.ADJUST_LOWER
+                        am.adjustStreamVolume(AudioManager.STREAM_MUSIC, dir, AudioManager.FLAG_SHOW_UI)
+                        ok("Volume adjusted")
+                    }
+                    "TAKE_SCREENSHOT" -> {
+                        val svc = VouhsAccessibilityService.instance
+                        if (svc != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                            svc.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT)
+                            ok("Screenshot triggered")
+                        } else err("Enable VOUHS Accessibility Service in Settings")
+                    }
+                    "OPEN_WIFI_SETTINGS" -> {
+                        startActivity(Intent(Settings.ACTION_WIFI_SETTINGS))
+                        ok("Opened Wi-Fi settings")
+                    }
+                    "SET_ALARM" -> {
+                        val timeParts = obj.optString("time", "08:00").split(":")
+                        val intent = Intent(AlarmClock.ACTION_SET_ALARM).apply {
+                            putExtra(AlarmClock.EXTRA_MESSAGE, obj.optString("label", "VOUHS Reminder"))
+                            putExtra(AlarmClock.EXTRA_HOUR, timeParts.getOrNull(0)?.toIntOrNull() ?: 8)
+                            putExtra(AlarmClock.EXTRA_MINUTES, timeParts.getOrNull(1)?.toIntOrNull() ?: 0)
+                            putExtra(AlarmClock.EXTRA_SKIP_UI, true)
+                        }
+                        startActivity(intent)
+                        ok("System alarm set")
+                    }
+                    "TRIGGER_SOS" -> {
+                        val loc = obj.optString("locationText", "")
+                        val contacts = obj.optJSONArray("contacts")
+                        val phone = if (contacts != null && contacts.length() > 0) contacts.getJSONObject(0).optString("phone") else "999"
+                        val sms = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:$phone")).apply {
+                            putExtra("sms_body", "EMERGENCY SOS from VOUHS! My location: $loc")
+                        }
+                        startActivity(sms)
+                        ok("SOS SMS prepared for $phone")
+                    }
+                    else -> err("Unsupported action: $type")
+                }
+            } catch (e: Exception) { err(e.message ?: "Execution error") }
+        }
+
+        private fun ok(msg: String) = JSONObject().put("ok", true).put("message", msg).toString()
+        private fun err(msg: String) = JSONObject().put("ok", false).put("message", msg).toString()
+    }
+}
+```
+
+### ২.৪ `VouhsVoiceService.kt` (Foreground Voice Listener)
+```kotlin
+package com.vouhs.assistant
+
+import android.app.*
+import android.content.Intent
+import android.os.Bundle
+import android.os.IBinder
+import android.speech.*
+import androidx.core.app.NotificationCompat
+
+class VouhsVoiceService : Service(), RecognitionListener {
+    private var recognizer: SpeechRecognizer? = null
+    private lateinit var speechIntent: Intent
+
+    override fun onCreate() {
+        super.onCreate()
+        val chId = "vouhs_voice"
+        val nm = getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(NotificationChannel(chId, "VOUHS Voice Assistant", NotificationManager.IMPORTANCE_LOW))
+        startForeground(101, NotificationCompat.Builder(this, chId)
+            .setContentTitle("VOUHS Active")
+            .setContentText("Say 'VOUHS' followed by your command")
+            .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+            .build())
+
+        speechIntent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "bn-BD")
+        }
+        startListening()
+    }
+
+    private fun startListening() {
+        recognizer?.destroy()
+        recognizer = SpeechRecognizer.createSpeechRecognizer(this).apply {
+            setRecognitionListener(this@VouhsVoiceService)
+            startListening(speechIntent)
+        }
+    }
+
+    override fun onResults(results: Bundle?) {
+        val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull() ?: ""
+        if (text.contains("vouhs", ignoreCase = true) || text.contains("ভাউস") || text.contains("ভউস")) {
+            val cleaned = text.replace(Regex("(?i)vouhs|ভাউস|ভউস"), "").trim()
+            if (cleaned.isNotEmpty()) sendBroadcast(Intent("com.vouhs.VOICE_COMMAND").putExtra("voice_text", cleaned))
+        }
+        startListening()
+    }
+
+    override fun onError(error: Int) { startListening() }
+    override fun onReadyForSpeech(params: Bundle?) {}
+    override fun onBeginningOfSpeech() {}
+    override fun onRmsChanged(rmsdB: Float) {}
+    override fun onBufferReceived(buffer: ByteArray?) {}
+    override fun onEndOfSpeech() {}
+    override fun onPartialResults(partialResults: Bundle?) {}
+    override fun onEvent(eventType: Int, params: Bundle?) {}
+    override fun onBind(intent: Intent?): IBinder? = null
+    override fun onDestroy() { recognizer?.destroy(); super.onDestroy() }
+}
+```
+> **টিপস:** ব্যাটারি সাশ্রয়ী এবং ২৪/৭ নির্ভুল অফলাইন Wake-word ("VOUHS") শনাক্তকরণের জন্য প্রোডাকশনে `SpeechRecognizer` লুপের বদলে **Picovoice Porcupine** বা **Vosk** ওয়্যেক-ওয়ার্ড ইঞ্জিন যুক্ত করা সবচেয়ে ভালো।
+
+### ২.৫ `VouhsNotificationListener.kt` ও `VouhsAccessibilityService.kt`
+```kotlin
+package com.vouhs.assistant
+
+import android.content.Intent
+import android.service.notification.NotificationListenerService
+import android.service.notification.StatusBarNotification
+
+class VouhsNotificationListener : NotificationListenerService() {
+    override fun onNotificationPosted(sbn: StatusBarNotification) {
+        val pkg = sbn.packageName ?: return
+        if (pkg == packageName) return
+        val extras = sbn.notification.extras
+        val sender = extras.getString("android.title") ?: return
+        val body = extras.getCharSequence("android.text")?.toString() ?: return
+        sendBroadcast(Intent("com.vouhs.NEW_NOTIFICATION")
+            .putExtra("sender", sender)
+            .putExtra("body", body)
+            .putExtra("pkg", pkg))
+    }
+}
+```
+```kotlin
+package com.vouhs.assistant
+
+import android.accessibilityservice.AccessibilityService
+import android.view.accessibility.AccessibilityEvent
+
+class VouhsAccessibilityService : AccessibilityService() {
+    companion object { var instance: VouhsAccessibilityService? = null }
+    override fun onServiceConnected() { instance = this }
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
+    override fun onInterrupt() {}
+    override fun onDestroy() { instance = null; super.onDestroy() }
+}
+```
+
+---
+
+## অংশ ৩: Cloudflare Worker Command Architecture (`worker.js`)
+
+আপনার Cloudflare Worker (`https://alqdr-ai.gammingyasin5.workers.dev`)-এ এই আর্কিটেকচারটি ব্যবহার করলে VOUHS কথা বলার পাশাপাশি নির্ভরযোগ্য JSON অ্যাকশন জেনারেট করতে পারবে। Cloudflare Dashboard-এ Environment Secret হিসেবে `GEMINI_API_KEY` (বা `OPENAI_API_KEY`) সেট করে রাখুন:
+
+```javascript
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept'
+};
+
+const VOUHS_COMMAND_SYSTEM_PROMPT = `
+You are VOUHS, an advanced J.A.R.V.I.S.-inspired personal AI assistant created by Muhammad Yasin.
+Respond naturally in the user's language (Bengali, English, etc.).
+
+When the user asks you to perform a device or personal assistant task, append EXACTLY ONE hidden action block at the very end of your response:
+<!--VOUHS_ACTION:{"type":"ACTION_TYPE","target":"optional_package_or_target","query":"optional_search_query","value":true,"delta":1,"label":"Human readable label","requiresPermission":"PERMISSION_KEY","requiresConfirmation":false}-->
+
+Supported ACTION_TYPE & PERMISSION_KEY pairs:
+- OPEN_APP (e.g. target: "com.google.android.youtube", "com.whatsapp") -> requiresPermission: "APP_CONTROL", requiresConfirmation: false
+- OPEN_APP_SEARCH (e.g. query: "song or video name") -> requiresPermission: "APP_CONTROL", requiresConfirmation: false
+- OPEN_CAMERA -> requiresPermission: "CAMERA_FLASH", requiresConfirmation: false
+- TOGGLE_FLASHLIGHT (value: true/false) -> requiresPermission: "CAMERA_FLASH", requiresConfirmation: false
+- SET_VOLUME (delta: 1 or -1) -> requiresPermission: "SYSTEM_SETTINGS", requiresConfirmation: false
+- TAKE_SCREENSHOT -> requiresPermission: "SYSTEM_SETTINGS", requiresConfirmation: false
+- OPEN_WIFI_SETTINGS -> requiresPermission: "WIFI_INFO", requiresConfirmation: true
+- SET_ALARM (time: "HH:MM", label: "task") -> requiresPermission: null, requiresConfirmation: false
+- TRIGGER_SOS -> requiresPermission: "LOCATION_SOS", requiresConfirmation: true
+
+If the user is just asking a normal question (no device control needed), DO NOT include any VOUHS_ACTION block.
+`;
+
+export default {
+  async fetch(request, env) {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, { headers: CORS_HEADERS });
+    }
+    const url = new URL(request.url);
+    if (request.method !== 'POST') {
+      return json({ error: 'Method not allowed' }, 405);
+    }
+
+    try {
+      if (url.pathname === '/api/chat') {
+        const body = await parseBody(request);
+        const userMessages = (body.messages || []).slice(-12);
+        const agentInstr = body.agent?.instructions || '';
+        const memoryTxt = Array.isArray(body.memory) && body.memory.length
+          ? `\nUser Memories:\n${body.memory.map(m => `- ${m.text}`).join('\n')}` : '';
+
+        const systemPrompt = `${VOUHS_COMMAND_SYSTEM_PROMPT}\n${agentInstr}${memoryTxt}\nDevice Mode: ${body.deviceMode || 'web'}`;
+        const reply = await callAI(env, systemPrompt, userMessages);
+        return json({ reply });
+      }
+
+      if (url.pathname === '/api/search') {
+        const { query, mode } = await request.json();
+        const reply = await callAI(env, `Perform a concise ${mode || 'web'} research answer for:`, [{ role: 'user', content: query }]);
+        return json({ answer: reply, sources: [] });
+      }
+
+      if (url.pathname === '/api/code') {
+        const { language, mode, prompt, code } = await request.json();
+        const reply = await callAI(env, `You are an expert ${language} engineer. Mode: ${mode}.`, [
+          { role: 'user', content: `Task: ${prompt}\n\nExisting Code:\n${code || ''}` }
+        ]);
+        return json({ explanation: reply });
+      }
+
+      if (['/api/education', '/api/creative'].includes(url.pathname)) {
+        const fd = await request.formData();
+        const prompt = fd.get('prompt') || '';
+        const extra = fd.get('subject') || fd.get('tool') || '';
+        const reply = await callAI(env, `VOUHS Assistant module: ${extra}. Give a clear, step-by-step response.`, [{ role: 'user', content: String(prompt) }]);
+        return json({ reply, explanation: reply, result: reply });
+      }
+
+      return json({ error: 'Endpoint not found' }, 404);
+    } catch (err) {
+      return json({ error: err.message || 'Server error' }, 500);
+    }
+  }
+};
+
+async function parseBody(request) {
+  const ct = request.headers.get('content-type') || '';
+  if (ct.includes('multipart/form-data')) {
+    const fd = await request.formData();
+    return JSON.parse(fd.get('payload') || '{}');
+  }
+  return await request.json();
+}
+
+async function callAI(env, systemPrompt, messages) {
+  if (!env.OPENAI_API_KEY && !env.GEMINI_API_KEY) {
+    throw new Error('AI API key not configured in Worker secrets.');
+  }
+  if (env.OPENAI_API_KEY) {
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.OPENAI_API_KEY}` },
+      body: JSON.stringify({
+        model: env.OPENAI_MODEL || 'gpt-4o-mini',
+        messages: [{ role: 'system', content: systemPrompt }, ...messages]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || 'OpenAI error');
+    return data.choices?.[0]?.message?.content || '';
+  }
+
+  // Gemini fallback
+  const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${env.GEMINI_API_KEY}`;
+  const contents = messages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }));
+  const res = await fetch(geminiUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents
+    })
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error?.message || 'Gemini error');
+  return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+}
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json', ...CORS_HEADERS }
+  });
+}
+```
+
+---
